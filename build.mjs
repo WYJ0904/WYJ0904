@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
-const { projects, featured, updates, works, github } = JSON.parse(readFileSync('content.json', 'utf8'));
+const { projects, featured, updates, works, github, catalog } = JSON.parse(readFileSync('content.json', 'utf8'));
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const asset = (file) => {
   if (!/^[\w.-]+$/.test(file) || !existsSync('public/assets/' + file)) throw Error('素材缺失 ' + file);
@@ -23,7 +23,14 @@ const safeURL = (value) => {
   return esc(value);
 };
 const pad = (n) => String(n).padStart(2, '0');
-const title = (p) => esc([p.name, p.version].filter(Boolean).join(' '));
+const text = (zh, en = zh) => zh === en ? esc(zh) : `<span data-en="${esc(en)}">${esc(zh)}</span>`;
+const attr = (key, zh, en) => `${key}="${esc(zh)}" data-en-${key}="${esc(en)}"`;
+const field = (p, key) => text(p[key], p.en[key]);
+const name = (p, en = false) => [en ? p.en.name ?? p.name : p.name, p.version].filter(Boolean).join(' ');
+const title = (p) => text(name(p), name(p, true));
+const entries = catalog.flatMap(group => group.items);
+const source = item => `${github}/${item.repo}`;
+const projectName = item => item.project ? title(projects[item.project]) : text(...item.name);
 const date = (p) => `<time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time>`;
 const paths = {
   out: 'M5 19 19 5M6 5h13v13',
@@ -39,7 +46,7 @@ const paths = {
 };
 const icon = (name) =>
   `<svg class="i-${name}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
-const link = (url, label) => `<a href="${safeURL(url)}">${esc(label)} ${icon('out')}</a>`;
+const link = (url, label, en) => `<a href="${safeURL(url)}">${text(label, en)} ${icon('out')}</a>`;
 const colors = (p) => `style="--light:${p.colors[0]};--dark:${p.colors[1]}"`;
 function action(p, cls, content) {
   return p.url
@@ -55,70 +62,89 @@ function picture(p, hero = false, first = false) {
       .map((i) => {
         const item = p.items[i - 1];
         if (hero && i === p.showcase[2] && p.portrait)
-          return `<picture><source media="(max-width:660px) and (orientation:portrait)" srcset="${srcset(p.portrait)}"><img ${loading} src="${asset(item.image)}" alt="${esc(item.name)}"></picture>`;
-        return `<img ${loading} src="${asset(item.image)}" alt="${esc(item.name)}">`;
+          return `<picture><source media="(max-width:660px) and (orientation:portrait)" srcset="${srcset(p.portrait)}"><img ${loading} src="${asset(item.image)}" ${attr('alt', item.name, item.en.name)}></picture>`;
+        return `<img ${loading} src="${asset(item.image)}" ${attr('alt', item.name, item.en.name)}>`;
       })
       .join('')}</span>`;
   }
   return `<picture>
     ${hero && p.portrait ? `<source media="(max-width: 660px) and (orientation: portrait)" srcset="${srcset(p.portrait)}">` : ''}
-    <img ${loading} src="${asset(p.image)}" ${hero && p.desktop ? 'srcset="' + srcset(p.desktop) + '"' : ''} alt="${esc(p.alt)}">
+    <img ${loading} src="${asset(p.image)}" ${hero && p.desktop ? 'srcset="' + srcset(p.desktop) + '"' : ''} ${attr('alt', p.alt, p.en.alt)}>
   </picture>`;
 }
 function slide(id, i) {
   const p = projects[id];
   const media = picture(p, true, !i);
-  return `<article class="slide ${id}" role="group" aria-roledescription="幻灯片" aria-label="${i + 1} / ${featured.length} · ${title(p)}" ${i ? 'inert' : 'data-active'}>
+  return `<article class="slide ${id}" role="group" ${attr('aria-roledescription','幻灯片','Slide')} ${attr('aria-label', `${i + 1} / ${featured.length} · ${name(p)}`, `${i + 1} / ${featured.length} · ${name(p, true)}`)} ${i ? 'inert' : 'data-active'}>
     ${i ? `<template>${media}</template>` : media}
     <div class="caption">
-      <div class="metadata">${date(p)}<span>${esc(p.status)}</span></div>
+      <div class="metadata">${date(p)}<span>${field(p, 'status')}</span></div>
       <h2 ${p.titleInImage ? 'class="sr"' : ''}>${title(p)}</h2>
-      <p>${esc(p.description)}</p>
-      ${action(p, 'primary', p.video ? `<span class="play">${icon('play')}</span>${esc(p.action)}<small>${esc(p.duration)}</small>` : esc(p.action) + arrow(p))}
+      <p>${field(p, 'description')}</p>
+      ${action(p, 'primary', p.video ? `<span class="play">${icon('play')}</span>${field(p, 'action')}<small>${esc(p.duration)}</small>` : field(p, 'action') + arrow(p))}
     </div>
-    ${p.credit ? `<span class="credit">${esc(p.credit)}</span>` : ''}
+    ${p.credit ? `<span class="credit">${field(p, 'credit')}</span>` : ''}
   </article>`;
 }
 function update(id) {
   const p = projects[id];
-  return `<li ${colors(p)}>${action(p, 'update', `${date(p)}<strong>${title(p)}</strong><span class="news">${esc(p.news)}</span><span class="status">${esc(p.status)}</span>${arrow(p)}`)}</li>`;
+  return `<li ${colors(p)}>${action(p, 'update', `${date(p)}<strong>${title(p)}</strong><span class="news">${field(p, 'news')}</span><span class="status">${field(p, 'status')}</span>${arrow(p)}`)}</li>`;
 }
 function work(id) {
   const p = projects[id];
+  const entry = entries.find(item => item.project === id);
   return `<article id="work-${id}" class="project ${id}" ${colors(p)}>
-    ${action(p, 'visual', `<template>${picture(p)}</template>${p.credit ? `<span class="credit">${esc(p.credit)}</span>` : ''}<span class="sr">${esc(p.action)} · ${title(p)}</span>`)}
-    <div class="details"><div><h3>${title(p)}</h3><p>${esc(p.category)}<span>${esc(p.description)}</span></p></div>
-    ${action(p, 'go', esc(p.action) + arrow(p))}</div>
+    ${action(p, 'visual', `<template>${picture(p)}</template>${p.credit ? `<span class="credit">${field(p, 'credit')}</span>` : ''}<span class="sr">${field(p, 'action')} · ${title(p)}</span>`)}
+    <div class="details"><div><h3>${title(p)}</h3><p>${field(p, 'category')}<span class="summary">${field(p, 'description')}</span></p></div>
+    <div class="work-links">${action(p, 'go', field(p, 'action') + arrow(p))}${entry ? link(source(entry), 'GitHub') : ''}</div></div>
   </article>`;
+}
+function release(item) {
+  const p = projects[item.project];
+  const version = item.release || item.version;
+  const actions = [];
+  if (p) actions.push(action(p, 'go', field(p, 'action') + arrow(p)));
+  if (item.url) actions.push(link(item.url, '打开官网', 'Website'));
+  if (item.release) {
+    const tag = `${source(item)}/releases/tag/v${item.release}`;
+    actions.push(item.android ? link(tag, 'Android APK') : link(tag, '源码版本', 'Source release'));
+  }
+  actions.push(link(source(item), 'GitHub'));
+  return `<li ${p ? colors(p) : ''}>
+    <div><h3>${projectName(item)}${version ? ` <small>${item.android ? 'Android ' : ''}v${esc(version)}</small>` : ''}</h3>
+    <p>${p ? field(p, 'description') : text(...item.description)}</p></div>
+    <div class="state">${item.status ? text(...item.status) : p ? field(p, 'status') : text('源码公开', 'Source available')}</div>
+    <div class="release-links">${actions.join('')}</div>
+  </li>`;
 }
 function dialog(p) {
   let body;
   if (p.video)
-    body = `<video playsinline controls preload="none" data-src="${asset(p.video)}" aria-label="${title(p)} 成片"></video>
-    <p>${esc(p.description)} · ${p.duration}</p>`;
+    body = `<video playsinline controls preload="none" data-src="${asset(p.video)}" ${attr('aria-label', name(p)+' 成片', name(p,true)+' film')}></video>
+    <p>${field(p, 'description')} · ${p.duration}</p>`;
   if (p.detail)
-    body = `<p>${esc(p.detail)}</p><img loading="lazy" src="${asset(p.detailImage)}" alt="${esc(p.detailCaption)}"><p>${esc(p.detailCaption)}</p>`;
+    body = `<p>${field(p, 'detail')}</p><img loading="lazy" src="${asset(p.detailImage)}" ${attr('alt', p.detailCaption, p.en.detailCaption)}><p>${field(p, 'detailCaption')}</p>`;
   if (p.items)
-    body = `<p>${p.items.length} 款原创互动作品已全部开放试玩。</p>
-    <ul class="collection">${p.items.map((item) => `<li><img loading="lazy" width="450" height="800" src="${asset(item.image)}" alt=""><strong>${esc(item.name)}</strong>${item.url ? link(item.url, '试玩') : '<span>已完成 · 暂未开放试玩</span>'}</li>`).join('')}</ul>`;
+    body = `<p>${text(`${p.items.length} 款原创互动作品已全部开放试玩。`, `Play all ${p.items.length} experiments in your browser.`)}</p>
+    <ul class="collection">${p.items.map((item) => `<li><img loading="lazy" width="450" height="800" src="${asset(item.image)}" alt=""><strong>${field(item, 'name')}</strong>${item.url ? link(item.url, '试玩', 'Play') : '<span>已完成 · 暂未开放试玩</span>'}</li>`).join('')}</ul>`;
   if (p.download) {
     const d = p.download;
     const prefix = p.dialog === 'download' ? '' : p.dialog + '-';
     body = (body || '') + `<p>ZIP · ${esc(d.size)}</p><div id="${prefix}verification" data-config="${esc(d.config)}" data-endpoint="${esc(d.endpoint)}" data-file="${esc(d.file)}"></div>
-    <p id="${prefix}download-status" data-download-status role="status"></p><button id="${prefix}retry" data-retry hidden>重新验证</button>
-    <div id="${prefix}local" data-local hidden><p>本地预览请前往现有官网，选择下载并完成人机验证。</p>${link(d.official, '前往官网下载')}</div>`;
+    <p id="${prefix}download-status" data-download-status role="status"></p><button id="${prefix}retry" data-retry hidden>${text('重新验证','Retry verification')}</button>
+    <div id="${prefix}local" data-local hidden><p>${text('本地预览请前往现有官网，选择下载并完成人机验证。','For downloads, visit the official site and complete verification.')}</p>${link(d.official, '前往官网下载', 'Go to the official site')}</div>`;
   }
   if (!body) throw Error('缺少详情 ' + p.name);
   return `<dialog id="${p.dialog}" aria-labelledby="${p.dialog}-title">
-    <div class="dialog-head"><h2 id="${p.dialog}-title">${title(p)}</h2><button autofocus aria-label="关闭" data-close>${icon('close')}</button></div>
+    <div class="dialog-head"><h2 id="${p.dialog}-title">${title(p)}</h2><button autofocus ${attr('aria-label','关闭','Close')} data-close>${icon('close')}</button></div>
     ${body}</dialog>`;
 }
 if (!featured.length || !featured.every((id) => projects[id]?.date && projects[id].status))
   throw Error('请检查轮播配置');
 if (!updates.every((id) => projects[id]?.date && projects[id].news)) throw Error('请检查动态配置');
-const seo = 'TheWYJ · 游戏、软件与数字影像';
+const seo = 'TheWYJ · 作品集、开源项目与软件下载';
 const desc =
-  '探索 WYJ0904 的原创作品与开发动态，观看 WUHAN，浏览互动实验室、裂痕档案和 Littoral 系列，访问 Aeris 与 DS。';
+  '浏览 TheWYJ 开源项目与软件发行版，下载 Aeris、Littoral 和 Littoral World，试玩裂痕档案和 11 款互动作品，观看 WUHAN。';
 const html = `<!doctype html>
 <html lang="zh-CN" data-theme="auto">
 <head>
@@ -145,39 +171,46 @@ const html = `<!doctype html>
 <script src="app.js" type="module"></script>
 </head>
 <body id="top">
-<a class="skip" href="#updates">跳至近期动态</a>
-<header class="wrap"><a class="brand" href="#top" aria-label="TheWYJ 首页"><b aria-hidden="true">W</b>TheWYJ</a>
-<nav aria-label="主导航"><a href="#updates">最新动态</a><a href="#works">成果展示</a>${link(github, 'GitHub')}
+<a class="skip" href="#updates">${text('跳至近期动态','Skip to news')}</a>
+<header class="wrap"><a class="brand" href="#top" ${attr('aria-label','TheWYJ 首页','TheWYJ home')}><b aria-hidden="true">W</b>TheWYJ</a>
+<nav ${attr('aria-label','主导航','Main navigation')}><a href="#updates">${text('动态','News')}</a><a href="#works">${text('作品','Work')}</a><a href="#releases">${text('开源与下载','Releases')}</a>${link(github, 'GitHub')}
+<button id="language" lang="en" aria-label="Switch to English">EN</button>
 <button id="theme" aria-label="切换深浅色模式">${icon('moon')}${icon('sun')}</button></nav></header>
 <main>
-<h1 class="sr">${seo}</h1>
-<section id="featured" aria-label="最新进展" aria-roledescription="轮播" tabindex="0">
+<h1 class="sr">${text(seo, 'TheWYJ · Portfolio, open source and downloads')}</h1>
+<section id="featured" ${attr('aria-label','最新进展','Highlights')} ${attr('aria-roledescription','轮播','Carousel')} tabindex="0">
   ${featured.map(slide).join('\n')}
   <div class="controls" ${featured.length === 1 ? 'hidden' : ''}>
     <button id="toggle" aria-label="暂停自动轮播">${icon('pause')}${icon('play')}</button>
-    <div class="markers">${featured.map((id, i) => `<button aria-label="显示${title(projects[id])}" aria-current="${!i}"><span></span></button>`).join('')}</div>
-    <button id="prev" aria-label="上一项">${icon('prev')}</button>
-    <button id="next" aria-label="下一项">${icon('next')}</button>
+    <div class="markers">${featured.map((id, i) => `<button ${attr('aria-label', '显示'+name(projects[id]), 'Show '+name(projects[id], true))} aria-current="${!i}"><span></span></button>`).join('')}</div>
+    <button id="prev" ${attr('aria-label','上一项','Previous slide')}>${icon('prev')}</button>
+    <button id="next" ${attr('aria-label','下一项','Next slide')}>${icon('next')}</button>
   </div>
   <span class="sr" role="status" id="announcement"></span>
 </section>
-<section class="wrap" id="updates"><h2>近期动态</h2><ul>${updates.map(update).join('\n')}</ul></section>
-<section class="wrap" id="works"><h2>成果展示</h2><div class="projects">${works.map(work).join('\n')}</div></section>
+<section class="wrap" id="updates"><h2>${text('近期动态','Latest news')}</h2><ul>
+  <li><a class="update" href="#releases"><time datetime="2026-12-27">2026.12.27</time><strong>TheWYJ V4.0</strong><span class="news">${text('新增开源项目、软件下载与中英文切换','Browse source and downloads in English or Chinese')}</span><span class="status">${text('已发布','Released')}</span>${icon('arrow')}</a></li>
+  ${updates.map(update).join('\n')}</ul></section>
+<section class="wrap" id="works"><h2>${text('成果展示','Selected work')}</h2><div class="projects">${works.map(work).join('\n')}</div></section>
+<section class="wrap" id="releases">
+  <h2>${text('开源与下载','Open source & downloads')}</h2>
+  <p>${text('公开源码按需维护。源码版本需按仓库说明自行构建或运行。','Source is maintained as needed. See each repository for build and run instructions.')}</p>
+  <div class="filters" role="group" ${attr('aria-label','项目分类','Project categories')}>
+    <button aria-pressed="true" data-filter="all">${text('全部','All')} <small>${entries.length}</small></button>
+    ${catalog.map(({label, items}, i) => `<button aria-pressed="false" data-filter="${i}">${text(...label)} <small>${items.length}</small></button>`).join('\n')}
+  </div>
+  ${catalog.map(({label, items}, i) => `<ul data-group="${i}" ${attr('aria-label', ...label)}>${items.map(release).join('\n')}</ul>`).join('\n')}
+</section>
 </main>
-<footer class="wrap"><span>© 2026 WYJ0904</span><button data-open="license" aria-haspopup="dialog">开源与许可</button>${link(github, 'GitHub')}</footer>
+<footer class="wrap"><span>© 2026 WYJ0904 · V4.0</span><button data-open="license" aria-haspopup="dialog">${text('开源与许可','Source & licenses')}</button>${link(github, 'GitHub')}</footer>
 ${Object.values(projects)
   .filter((p) => p.dialog)
   .map(dialog)
   .join('\n')}
-<dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title">开源与许可</h2><button autofocus data-close aria-label="关闭">${icon('close')}</button></div>
-<div class="oss-list">
-<section><h3>应用</h3><a href="https://github.com/WYJ0904/thewyj.uk">Aeris ↗</a><a href="https://github.com/WYJ0904/DS">DS ↗</a><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">Aeris × DS ↗</a><a href="https://github.com/WYJ0904/steam-helper">Steam 选购助手 ↗</a></section>
-<section><h3>游戏与互动</h3><a href="https://github.com/WYJ0904/game1">裂痕档案 ↗</a><a href="https://github.com/WYJ0904/after-the-bell-engine">下课见 · 引擎 ↗</a><a href="https://github.com/WYJ0904/interactive-lab">互动实验室 ↗</a></section>
-<section><h3>Minecraft</h3><a href="https://github.com/WYJ0904/littoral">Littoral ↗</a><a href="https://github.com/WYJ0904/littoral-world">Littoral World ↗</a><a href="https://github.com/WYJ0904/aerolith">Aerolith ↗</a><a href="https://github.com/WYJ0904/dynamics">Dynamics ↗</a><a href="https://github.com/WYJ0904/tempest">Tempest ↗</a><a href="https://github.com/WYJ0904/terra">Terra ↗</a><a href="https://github.com/WYJ0904/surface">Surface ↗</a></section>
-<section><h3>工具与网站</h3><a href="https://github.com/WYJ0904/code-clock">Code Clock ↗</a><a href="https://github.com/WYJ0904/base64-tools">Base64 Tools ↗</a><a href="https://github.com/WYJ0904/WYJ0904">TheWYJ ↗</a></section>
-</div>
-<p>作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。</p>
-<p>Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。</p>${link(github, '在 GitHub 查看项目')}</dialog>
+<dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title">${text('开源与许可','Source & licenses')}</h2><button autofocus data-close ${attr('aria-label','关闭','Close')}>${icon('close')}</button></div>
+<div class="oss-list">${catalog.map(group => `<section><h3>${text(...group.label)}</h3>${group.items.map(item => `<a href="${safeURL(source(item))}">${projectName(item)} ${icon('out')}</a>`).join('')}</section>`).join('')}</div>
+<p>${text('作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。','Works and media belong to their rights holders. See each repository’s LICENSE for terms. Public display does not grant redistribution rights.')}</p>
+<p>${text('Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。','These are unofficial Minecraft projects, unaffiliated with and not endorsed by Mojang or Microsoft.')}</p>${link(github, '在 GitHub 查看项目', 'View projects on GitHub')}</dialog>
 </body>
 </html>\n`;
 // V2 已缓存同名入口文件。保留公开路径，同时让新版本请求新内容。

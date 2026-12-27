@@ -1,13 +1,66 @@
-import { setupDownload } from './download.js?v=9178f1e575dd';
+import { setupDownload } from './download.js?v=f9119ae253e5';
 
 const $ = (selector) => document.querySelector(selector);
 const root = document.documentElement;
+const language = $('#language');
+const localize = (zh, en) => root.lang === 'en' ? en : zh;
+function setLanguage(lang) {
+  root.lang = lang;
+  language.textContent = localize('EN', '中文');
+  language.lang = localize('en', 'zh-CN');
+  language.ariaLabel = localize('Switch to English', '切换至中文');
+  // Translate both mounted elements and covers waiting for lazy loading.
+  const scopes = [document, ...Array.from(document.querySelectorAll('template'), el => el.content)];
+  for (const scope of scopes) {
+    for (const el of scope.querySelectorAll('[data-en]')) {
+      el.dataset.zh ??= el.textContent;
+      el.textContent = localize(el.dataset.zh, el.dataset.en);
+    }
+    for (const key of ['alt', 'aria-label', 'aria-roledescription']) {
+      for (const el of scope.querySelectorAll(`[data-en-${key}]`)) {
+        const original = 'data-zh-' + key;
+        if (!el.hasAttribute(original)) el.setAttribute(original, el.getAttribute(key));
+        el.setAttribute(key, localize(el.getAttribute(original), el.getAttribute('data-en-' + key)));
+      }
+    }
+  }
+  document.title = $('h1').textContent;
+  $('#announcement').textContent = '';
+}
+let savedLanguage;
+try {
+  savedLanguage = localStorage.getItem('thewyj-language');
+} catch {
+  // Storage is optional.
+}
+if (savedLanguage === 'en') setLanguage('en');
+language.onclick = () => {
+  setLanguage(localize('en', 'zh-CN'));
+  updateTheme();
+  schedule();
+  try {
+    localStorage.setItem('thewyj-language', root.lang);
+  } catch {
+    // Keep the current language in memory.
+  }
+};
+const filters = document.querySelectorAll('[data-filter]');
+for (const button of filters) {
+  button.onclick = () => {
+    for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
+    const category = button.dataset.filter;
+    for (const list of document.querySelectorAll('[data-group]')) {
+      list.hidden = category !== 'all' && list.dataset.group !== category;
+    }
+  };
+}
+
 const system = matchMedia('(prefers-color-scheme: dark)');
 function dark() {
   return root.dataset.theme === 'dark' || (root.dataset.theme === 'auto' && system.matches);
 }
 function updateTheme() {
-  $('#theme').ariaLabel = dark() ? '切换到浅色模式' : '切换到深色模式';
+  $('#theme').ariaLabel = dark() ? localize('切换到浅色模式', 'Use light mode') : localize('切换到深色模式', 'Use dark mode');
 }
 updateTheme();
 system.onchange = updateTheme;
@@ -50,7 +103,7 @@ let current = 0,
 function schedule() {
   clearTimeout(timer);
   toggle.classList.toggle('paused', paused);
-  toggle.ariaLabel = paused ? '开启自动轮播' : '暂停自动轮播';
+  toggle.ariaLabel = paused ? localize('开启自动轮播', 'Start slideshow') : localize('暂停自动轮播', 'Pause slideshow');
   if (
     slides.length < 2 ||
     paused ||

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>TheWYJ · 游戏、软件与数字影像</title>
-<meta name="description" content="探索 WYJ0904 的原创作品与开发动态，观看 WUHAN，浏览互动实验室、裂痕档案和 Littoral 系列，访问 Aeris 与 DS。">
+<title>TheWYJ · 作品集、开源项目与软件下载</title>
+<meta name="description" content="浏览 TheWYJ 开源项目与软件发行版，下载 Aeris、Littoral 和 Littoral World，试玩裂痕档案和 11 款互动作品，观看 WUHAN。">
 <link rel="canonical" href="https://www.thewyj.uk/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="TheWYJ">
 <meta property="og:url" content="https://www.thewyj.uk/">
-<meta property="og:title" content="TheWYJ · 游戏、软件与数字影像">
-<meta property="og:description" content="探索 WYJ0904 的原创作品与开发动态，观看 WUHAN，浏览互动实验室、裂痕档案和 Littoral 系列，访问 Aeris 与 DS。">
+<meta property="og:title" content="TheWYJ · 作品集、开源项目与软件下载">
+<meta property="og:description" content="浏览 TheWYJ 开源项目与软件发行版，下载 Aeris、Littoral 和 Littoral World，试玩裂痕档案和 11 款互动作品，观看 WUHAN。">
 <meta property="og:image" content="https://www.thewyj.uk/assets/placeholder.svg?v=6ed07c830032">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,168 +20,279 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/placeholder.svg?v=6ed07c830032" type="image/svg+xml">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="styles.css?v=d48c51e990f4">
-<script src="app.js?v=a1b7ea2ccd49" type="module"></script>
+<link rel="stylesheet" href="styles.css?v=7e04d532afbf">
+<script src="app.js?v=6c85ea4852df" type="module"></script>
 </head>
 <body id="top">
-<a class="skip" href="#updates">跳至近期动态</a>
-<header class="wrap"><a class="brand" href="#top" aria-label="TheWYJ 首页"><b aria-hidden="true">W</b>TheWYJ</a>
-<nav aria-label="主导航"><a href="#updates">最新动态</a><a href="#works">成果展示</a><a href="https://github.com/WYJ0904">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="skip" href="#updates"><span data-en="Skip to news">跳至近期动态</span></a>
+<header class="wrap"><a class="brand" href="#top" aria-label="TheWYJ 首页" data-en-aria-label="TheWYJ home"><b aria-hidden="true">W</b>TheWYJ</a>
+<nav aria-label="主导航" data-en-aria-label="Main navigation"><a href="#updates"><span data-en="News">动态</span></a><a href="#works"><span data-en="Work">作品</span></a><a href="#releases"><span data-en="Releases">开源与下载</span></a><a href="https://github.com/WYJ0904">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button id="language" lang="en" aria-label="Switch to English">EN</button>
 <button id="theme" aria-label="切换深浅色模式"><svg class="i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg><svg class="i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.25 12a4.25 4.25 0 1 1-8.5 0 4.25 4.25 0 1 1 8.5 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button></nav></header>
 <main>
-<h1 class="sr">TheWYJ · 游戏、软件与数字影像</h1>
-<section id="featured" aria-label="最新进展" aria-roledescription="轮播" tabindex="0">
-  <article class="slide wuhan" role="group" aria-roledescription="幻灯片" aria-label="1 / 5 · WUHAN" data-active>
+<h1 class="sr"><span data-en="TheWYJ · Portfolio, open source and downloads">TheWYJ · 作品集、开源项目与软件下载</span></h1>
+<section id="featured" aria-label="最新进展" data-en-aria-label="Highlights" aria-roledescription="轮播" data-en-aria-roledescription="Carousel" tabindex="0">
+  <article class="slide wuhan" role="group" aria-roledescription="幻灯片" data-en-aria-roledescription="Slide" aria-label="1 / 5 · WUHAN" data-en-aria-label="1 / 5 · WUHAN" data-active>
     <picture>
     
-    <img fetchpriority="high" src="assets/placeholder.svg?v=6ed07c830032"  alt="武汉长江大桥与龟山电视塔的江畔夜景">
+    <img fetchpriority="high" src="assets/placeholder.svg?v=6ed07c830032"  alt="武汉长江大桥与龟山电视塔的江畔夜景" data-en-alt="The Yangtze River Bridge and Guishan TV Tower at night">
   </picture>
     <div class="caption">
-      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span>已完成</span></div>
+      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span><span data-en="Completed">已完成</span></span></div>
       <h2 >WUHAN</h2>
-      <p>原创武汉三维 CG 宣传片</p>
-      <a class="primary" href="https://www.thewyj.uk/">前往官网<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <p><span data-en="Wuhan in 3D">原创武汉三维 CG 宣传片</span></p>
+      <a class="primary" href="https://www.thewyj.uk/#work-wuhan"><span data-en="View on site">前往官网</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
     
   </article>
-<article class="slide world" role="group" aria-roledescription="幻灯片" aria-label="2 / 5 · Littoral World V3.0" inert>
+<article class="slide world" role="group" aria-roledescription="幻灯片" data-en-aria-roledescription="Slide" aria-label="2 / 5 · Littoral World V3.0" data-en-aria-label="2 / 5 · Littoral World V3.0" inert>
     <template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="潮钟港灯塔与海港建筑群">
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="潮钟港灯塔与海港建筑群" data-en-alt="The lighthouse and waterfront of Tidebell Harbor">
   </picture></template>
     <div class="caption">
-      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span>公开测试</span></div>
+      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span><span data-en="Public beta">公开测试</span></span></div>
       <h2 >Littoral World V3.0</h2>
-      <p>原创五合一整合包：物理、灾害、地形、材质与光影</p>
-      <button class="primary" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress">下载整合包<svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button>
+      <p><span data-en="Physics, disasters, terrain, textures and shaders in one pack">原创五合一整合包：物理、灾害、地形、材质与光影</span></p>
+      <button class="primary" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><span data-en="Download pack">下载整合包</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button>
     </div>
-    <span class="credit">潮钟港 · 1.0 实机画面</span>
+    <span class="credit"><span data-en="Tidebell Harbor · In-game, v1.0">潮钟港 · 1.0 实机画面</span></span>
   </article>
-<article class="slide lab" role="group" aria-roledescription="幻灯片" aria-label="3 / 5 · 互动实验室" inert>
-    <template><span class="covers"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="分形宇宙"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="无限连锁反应"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="时间控制"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="蚂蚁文明"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="宇宙边境"></span></template>
+<article class="slide lab" role="group" aria-roledescription="幻灯片" data-en-aria-roledescription="Slide" aria-label="3 / 5 · 互动实验室" data-en-aria-label="3 / 5 · Interactive Lab" inert>
+    <template><span class="covers"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="分形宇宙" data-en-alt="Fractal Universe"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="无限连锁反应" data-en-alt="Chain Reaction"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="时间控制" data-en-alt="Time Control"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="蚂蚁文明" data-en-alt="Ant Colony"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="宇宙边境" data-en-alt="Cosmic Frontier"></span></template>
     <div class="caption">
-      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span>已发布</span></div>
-      <h2 >互动实验室</h2>
-      <p>11 款原创互动作品，全部开放试玩</p>
-      <button class="primary" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection">浏览作品<svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span><span data-en="Live">已发布</span></span></div>
+      <h2 ><span data-en="Interactive Lab">互动实验室</span></h2>
+      <p><span data-en="11 experiments to play in your browser">11 款原创互动作品，全部开放试玩</span></p>
+      <button class="primary" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><span data-en="Browse games">浏览作品</span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
     </div>
     
   </article>
-<article class="slide fracture" role="group" aria-roledescription="幻灯片" aria-label="4 / 5 · 裂痕档案" inert>
+<article class="slide fracture" role="group" aria-roledescription="幻灯片" data-en-aria-roledescription="Slide" aria-label="4 / 5 · 裂痕档案" data-en-aria-label="4 / 5 · Case Fracture" inert>
     <template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="裂痕档案开场的走廊与窗影">
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="裂痕档案开场的走廊与窗影" data-en-alt="Sunlight in the opening hallway of Case Fracture">
   </picture></template>
     <div class="caption">
-      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span>开发中</span></div>
-      <h2 >裂痕档案</h2>
-      <p>原创刑侦游戏，从案卷与现场中还原真相</p>
-      <a class="primary" href="https://game.thewyj.uk">查看官网<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="metadata"><time datetime="2026-12-26">2026.12.26</time><span><span data-en="Playable">开放试玩</span></span></div>
+      <h2 ><span data-en="Case Fracture">裂痕档案</span></h2>
+      <p><span data-en="Reconstruct a crime from case files and scene evidence">原创刑侦游戏，从案卷与现场中还原真相</span></p>
+      <a class="primary" href="https://game.thewyj.uk"><span data-en="Play online">在线试玩</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
     
   </article>
-<article class="slide littoral" role="group" aria-roledescription="幻灯片" aria-label="5 / 5 · Littoral 4.0" inert>
+<article class="slide littoral" role="group" aria-roledescription="幻灯片" data-en-aria-roledescription="Slide" aria-label="5 / 5 · Littoral 4.0" data-en-aria-label="5 / 5 · Littoral 4.0" inert>
     <template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Littoral 4.0 实机画面，夕阳映照海岸与水面">
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Littoral 4.0 实机画面，夕阳映照海岸与水面" data-en-alt="Sunset on the coast with Littoral 4.0 shaders">
   </picture></template>
     <div class="caption">
-      <div class="metadata"><time datetime="2026-12-25">2026.12.25</time><span>已发布</span></div>
+      <div class="metadata"><time datetime="2026-12-25">2026.12.25</time><span><span data-en="Released">已发布</span></span></div>
       <h2 >Littoral 4.0</h2>
-      <p>原创 Minecraft 光影包，带来第一人称镜面反射</p>
-      <button class="primary" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download">下载光影<svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button>
+      <p><span data-en="Minecraft shaders with first-person reflections">原创 Minecraft 光影包，带来第一人称镜面反射</span></p>
+      <button class="primary" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><span data-en="Get shaders">下载光影</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button>
     </div>
     
   </article>
   <div class="controls" >
     <button id="toggle" aria-label="暂停自动轮播"><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3Z"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg></button>
-    <div class="markers"><button aria-label="显示WUHAN" aria-current="true"><span></span></button><button aria-label="显示Littoral World V3.0" aria-current="false"><span></span></button><button aria-label="显示互动实验室" aria-current="false"><span></span></button><button aria-label="显示裂痕档案" aria-current="false"><span></span></button><button aria-label="显示Littoral 4.0" aria-current="false"><span></span></button></div>
-    <button id="prev" aria-label="上一项"><svg class="i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-    <button id="next" aria-label="下一项"><svg class="i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div class="markers"><button aria-label="显示WUHAN" data-en-aria-label="Show WUHAN" aria-current="true"><span></span></button><button aria-label="显示Littoral World V3.0" data-en-aria-label="Show Littoral World V3.0" aria-current="false"><span></span></button><button aria-label="显示互动实验室" data-en-aria-label="Show Interactive Lab" aria-current="false"><span></span></button><button aria-label="显示裂痕档案" data-en-aria-label="Show Case Fracture" aria-current="false"><span></span></button><button aria-label="显示Littoral 4.0" data-en-aria-label="Show Littoral 4.0" aria-current="false"><span></span></button></div>
+    <button id="prev" aria-label="上一项" data-en-aria-label="Previous slide"><svg class="i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="下一项" data-en-aria-label="Next slide"><svg class="i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <span class="sr" role="status" id="announcement"></span>
 </section>
-<section class="wrap" id="updates"><h2>近期动态</h2><ul><li style="--light:#805525;--dark:#e8bb89"><a class="update" href="https://www.thewyj.uk/"><time datetime="2026-12-26">2026.12.26</time><strong>WUHAN</strong><span class="news">武汉三维 CG 宣传片完成制作</span><span class="status">已完成</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
-<li style="--light:#36567e;--dark:#94bceb"><button class="update" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><time datetime="2026-12-26">2026.12.26</time><strong>Littoral World V3.0</strong><span class="news">V3.0 已开放下载 · 真实物理与自然灾害联动</span><span class="status">公开测试</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></li>
-<li style="--light:#5d5d5d;--dark:#b9b9b9"><button class="update" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><time datetime="2026-12-26">2026.12.26</time><strong>互动实验室</strong><span class="news">两辑共 11 款原创互动作品正式开放试玩</span><span class="status">已发布</span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></li>
-<li style="--light:#146a5b;--dark:#73c8b3"><button class="update" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><time datetime="2026-12-25">2026.12.25</time><strong>Littoral 4.0</strong><span class="news">新增第一人称镜面反射，光影包已开放下载</span><span class="status">已发布</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></li></ul></section>
-<section class="wrap" id="works"><h2>成果展示</h2><div class="projects"><article id="work-aeris" class="project aeris" style="--light:#2f6ea8;--dark:#8bb9f5">
+<section class="wrap" id="updates"><h2><span data-en="Latest news">近期动态</span></h2><ul>
+  <li><a class="update" href="#releases"><time datetime="2026-12-27">2026.12.27</time><strong>TheWYJ V4.0</strong><span class="news"><span data-en="Browse source and downloads in English or Chinese">新增开源项目、软件下载与中英文切换</span></span><span class="status"><span data-en="Released">已发布</span></span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+  <li style="--light:#805525;--dark:#e8bb89"><a class="update" href="https://www.thewyj.uk/#work-wuhan"><time datetime="2026-12-26">2026.12.26</time><strong>WUHAN</strong><span class="news"><span data-en="A 40-second CG portrait of Wuhan">武汉三维 CG 宣传片完成制作</span></span><span class="status"><span data-en="Completed">已完成</span></span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+<li style="--light:#36567e;--dark:#94bceb"><button class="update" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><time datetime="2026-12-26">2026.12.26</time><strong>Littoral World V3.0</strong><span class="news"><span data-en="V3.0 combines structural physics and natural disasters">V3.0 已开放下载 · 真实物理与自然灾害联动</span></span><span class="status"><span data-en="Public beta">公开测试</span></span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></li>
+<li style="--light:#5d5d5d;--dark:#b9b9b9"><button class="update" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><time datetime="2026-12-26">2026.12.26</time><strong><span data-en="Interactive Lab">互动实验室</span></strong><span class="news"><span data-en="All 11 experiments are now playable">两辑共 11 款原创互动作品正式开放试玩</span></span><span class="status"><span data-en="Live">已发布</span></span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></li>
+<li style="--light:#146a5b;--dark:#73c8b3"><button class="update" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><time datetime="2026-12-25">2026.12.25</time><strong>Littoral 4.0</strong><span class="news"><span data-en="First-person reflections are now available">新增第一人称镜面反射，光影包已开放下载</span></span><span class="status"><span data-en="Released">已发布</span></span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></li></ul></section>
+<section class="wrap" id="works"><h2><span data-en="Selected work">成果展示</span></h2><div class="projects"><article id="work-aeris" class="project aeris" style="--light:#2f6ea8;--dark:#8bb9f5">
     <a class="visual" href="https://thewyj.uk"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Aeris 首页，学习、工具与账本">
-  </picture></template><span class="sr">打开 Aeris · Aeris</span></a>
-    <div class="details"><div><h3>Aeris</h3><p>软件产品<span>个人数字工作空间</span></p></div>
-    <a class="go" href="https://thewyj.uk">打开 Aeris<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Aeris 首页，学习、工具与账本" data-en-alt="Aeris learning tools and ledger">
+  </picture></template><span class="sr"><span data-en="Open Aeris">打开 Aeris</span> · Aeris</span></a>
+    <div class="details"><div><h3>Aeris</h3><p><span data-en="Software">软件产品</span><span class="summary"><span data-en="A personal digital workspace">个人数字工作空间</span></span></p></div>
+    <div class="work-links"><a class="go" href="https://thewyj.uk"><span data-en="Open Aeris">打开 Aeris</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/thewyj.uk">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-ds" class="project ds" style="--light:#693c2c;--dark:#e4aa89">
     <a class="visual" href="https://ds.thewyj.uk"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="DS 新对话首页与消息输入区">
-  </picture></template><span class="sr">打开 DS · DS</span></a>
-    <div class="details"><div><h3>DS</h3><p>软件产品<span>AI 聊天与资料空间</span></p></div>
-    <a class="go" href="https://ds.thewyj.uk">打开 DS<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="DS 新对话首页与消息输入区" data-en-alt="DS chat composer">
+  </picture></template><span class="sr"><span data-en="Open DS">打开 DS</span> · DS</span></a>
+    <div class="details"><div><h3>DS</h3><p><span data-en="Software">软件产品</span><span class="summary"><span data-en="AI chat and document workspace">AI 聊天与资料空间</span></span></p></div>
+    <div class="work-links"><a class="go" href="https://ds.thewyj.uk"><span data-en="Open DS">打开 DS</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/DS">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-fracture" class="project fracture" style="--light:#9c302b;--dark:#e79690">
     <a class="visual" href="https://game.thewyj.uk"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="裂痕档案开场的走廊与窗影">
-  </picture></template><span class="sr">查看官网 · 裂痕档案</span></a>
-    <div class="details"><div><h3>裂痕档案</h3><p>独立游戏<span>原创刑侦游戏，从案卷与现场中还原真相</span></p></div>
-    <a class="go" href="https://game.thewyj.uk">查看官网<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="裂痕档案开场的走廊与窗影" data-en-alt="Sunlight in the opening hallway of Case Fracture">
+  </picture></template><span class="sr"><span data-en="Play online">在线试玩</span> · <span data-en="Case Fracture">裂痕档案</span></span></a>
+    <div class="details"><div><h3><span data-en="Case Fracture">裂痕档案</span></h3><p><span data-en="Indie game">独立游戏</span><span class="summary"><span data-en="Reconstruct a crime from case files and scene evidence">原创刑侦游戏，从案卷与现场中还原真相</span></span></p></div>
+    <div class="work-links"><a class="go" href="https://game.thewyj.uk"><span data-en="Play online">在线试玩</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/game1">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-lab" class="project lab" style="--light:#5d5d5d;--dark:#b9b9b9">
-    <button class="visual" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><template><span class="covers"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="时间控制"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="蚂蚁文明"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="宇宙边境"></span></template><span class="sr">浏览作品 · 互动实验室</span></button>
-    <div class="details"><div><h3>互动实验室</h3><p>互动体验<span>11 款原创互动作品，全部开放试玩</span></p></div>
-    <button class="go" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection">浏览作品<svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+    <button class="visual" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><template><span class="covers"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="时间控制" data-en-alt="Time Control"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="蚂蚁文明" data-en-alt="Ant Colony"><img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032" alt="宇宙边境" data-en-alt="Cosmic Frontier"></span></template><span class="sr"><span data-en="Browse games">浏览作品</span> · <span data-en="Interactive Lab">互动实验室</span></span></button>
+    <div class="details"><div><h3><span data-en="Interactive Lab">互动实验室</span></h3><p><span data-en="Interactive">互动体验</span><span class="summary"><span data-en="11 experiments to play in your browser">11 款原创互动作品，全部开放试玩</span></span></p></div>
+    <div class="work-links"><button class="go" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><span data-en="Browse games">浏览作品</span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><a href="https://github.com/WYJ0904/interactive-lab">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-littoral" class="project littoral" style="--light:#146a5b;--dark:#73c8b3">
     <button class="visual" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Littoral 4.0 实机画面，夕阳映照海岸与水面">
-  </picture></template><span class="sr">下载光影 · Littoral 4.0</span></button>
-    <div class="details"><div><h3>Littoral 4.0</h3><p>Minecraft<span>原创 Minecraft 光影包，带来第一人称镜面反射</span></p></div>
-    <button class="go" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download">下载光影<svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="Littoral 4.0 实机画面，夕阳映照海岸与水面" data-en-alt="Sunset on the coast with Littoral 4.0 shaders">
+  </picture></template><span class="sr"><span data-en="Get shaders">下载光影</span> · Littoral 4.0</span></button>
+    <div class="details"><div><h3>Littoral 4.0</h3><p>Minecraft<span class="summary"><span data-en="Minecraft shaders with first-person reflections">原创 Minecraft 光影包，带来第一人称镜面反射</span></span></p></div>
+    <div class="work-links"><button class="go" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><span data-en="Get shaders">下载光影</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button><a href="https://github.com/WYJ0904/littoral">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-world" class="project world" style="--light:#36567e;--dark:#94bceb">
     <button class="visual" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="潮钟港灯塔与海港建筑群">
-  </picture></template><span class="credit">潮钟港 · 1.0 实机画面</span><span class="sr">下载整合包 · Littoral World V3.0</span></button>
-    <div class="details"><div><h3>Littoral World V3.0</h3><p>Minecraft<span>原创五合一整合包：物理、灾害、地形、材质与光影</span></p></div>
-    <button class="go" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress">下载整合包<svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="潮钟港灯塔与海港建筑群" data-en-alt="The lighthouse and waterfront of Tidebell Harbor">
+  </picture></template><span class="credit"><span data-en="Tidebell Harbor · In-game, v1.0">潮钟港 · 1.0 实机画面</span></span><span class="sr"><span data-en="Download pack">下载整合包</span> · Littoral World V3.0</span></button>
+    <div class="details"><div><h3>Littoral World V3.0</h3><p>Minecraft<span class="summary"><span data-en="Physics, disasters, terrain, textures and shaders in one pack">原创五合一整合包：物理、灾害、地形、材质与光影</span></span></p></div>
+    <div class="work-links"><button class="go" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><span data-en="Download pack">下载整合包</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button><a href="https://github.com/WYJ0904/littoral-world">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article>
 <article id="work-wuhan" class="project wuhan" style="--light:#805525;--dark:#e8bb89">
-    <a class="visual" href="https://www.thewyj.uk/"><template><picture>
+    <a class="visual" href="https://www.thewyj.uk/#work-wuhan"><template><picture>
     
-    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="武汉长江大桥与龟山电视塔的江畔夜景">
-  </picture></template><span class="sr">前往官网 · WUHAN</span></a>
-    <div class="details"><div><h3>WUHAN</h3><p>数字影像<span>原创武汉三维 CG 宣传片</span></p></div>
-    <a class="go" href="https://www.thewyj.uk/">前往官网<svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <img loading="lazy" decoding="async" src="assets/placeholder.svg?v=6ed07c830032"  alt="武汉长江大桥与龟山电视塔的江畔夜景" data-en-alt="The Yangtze River Bridge and Guishan TV Tower at night">
+  </picture></template><span class="sr"><span data-en="View on site">前往官网</span> · WUHAN</span></a>
+    <div class="details"><div><h3>WUHAN</h3><p><span data-en="Digital film">数字影像</span><span class="summary"><span data-en="Wuhan in 3D">原创武汉三维 CG 宣传片</span></span></p></div>
+    <div class="work-links"><a class="go" href="https://www.thewyj.uk/#work-wuhan"><span data-en="View on site">前往官网</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
   </article></div></section>
+<section class="wrap" id="releases">
+  <h2><span data-en="Open source &amp; downloads">开源与下载</span></h2>
+  <p><span data-en="Source is maintained as needed. See each repository for build and run instructions.">公开源码按需维护。源码版本需按仓库说明自行构建或运行。</span></p>
+  <div class="filters" role="group" aria-label="项目分类" data-en-aria-label="Project categories">
+    <button aria-pressed="true" data-filter="all"><span data-en="All">全部</span> <small>17</small></button>
+    <button aria-pressed="false" data-filter="0"><span data-en="Apps">应用</span> <small>4</small></button>
+<button aria-pressed="false" data-filter="1"><span data-en="Games">游戏与互动</span> <small>3</small></button>
+<button aria-pressed="false" data-filter="2">Minecraft <small>7</small></button>
+<button aria-pressed="false" data-filter="3"><span data-en="Tools &amp; web">工具与网站</span> <small>3</small></button>
+  </div>
+  <ul data-group="0" aria-label="应用" data-en-aria-label="Apps"><li style="--light:#2f6ea8;--dark:#8bb9f5">
+    <div><h3>Aeris <small>Android v1.3.26</small></h3>
+    <p><span data-en="A personal digital workspace">个人数字工作空间</span></p></div>
+    <div class="state"><span data-en="Live">已发布</span></div>
+    <div class="release-links"><a class="go" href="https://thewyj.uk"><span data-en="Open Aeris">打开 Aeris</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/thewyj.uk/releases/tag/v1.3.26">Android APK <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/thewyj.uk">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li style="--light:#693c2c;--dark:#e4aa89">
+    <div><h3>DS</h3>
+    <p><span data-en="AI chat and document workspace">AI 聊天与资料空间</span></p></div>
+    <div class="state"><span data-en="Live · Source snapshot">已上线 · 源码快照</span></div>
+    <div class="release-links"><a class="go" href="https://ds.thewyj.uk"><span data-en="Open DS">打开 DS</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/DS">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Aeris × DS <small>v1.0.1</small></h3>
+    <p><span data-en="Send selected text to Aeris or DS">将网页选区发送到 Aeris 或 DS</span></p></div>
+    <div class="state"><span data-en="Chrome and Edge stores pending review">Chrome、Edge 商店待审核</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3><span data-en="Steam Helper">Steam 选购助手</span> <small>v1.3.2</small></h3>
+    <p><span data-en="Compare game editions and DLC bundles">比较游戏版本与 DLC 组合</span></p></div>
+    <div class="state"><span data-en="Live">已上线</span></div>
+    <div class="release-links"><a href="https://steam.thewyj.uk/"><span data-en="Website">打开官网</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/steam-helper/releases/tag/v1.3.2"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/steam-helper">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li></ul>
+<ul data-group="1" aria-label="游戏与互动" data-en-aria-label="Games"><li style="--light:#9c302b;--dark:#e79690">
+    <div><h3><span data-en="Case Fracture">裂痕档案</span></h3>
+    <p><span data-en="Reconstruct a crime from case files and scene evidence">原创刑侦游戏，从案卷与现场中还原真相</span></p></div>
+    <div class="state"><span data-en="Playable · In development">开发中 · 可试玩</span></div>
+    <div class="release-links"><a class="go" href="https://game.thewyj.uk"><span data-en="Play online">在线试玩</span><svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/game1">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li style="--light:#5d5d5d;--dark:#b9b9b9">
+    <div><h3><span data-en="Interactive Lab">互动实验室</span></h3>
+    <p><span data-en="11 experiments to play in your browser">11 款原创互动作品，全部开放试玩</span></p></div>
+    <div class="state"><span data-en="Live">已发布</span></div>
+    <div class="release-links"><button class="go" type="button" data-open="collection" aria-haspopup="dialog" aria-controls="collection"><span data-en="Browse games">浏览作品</span><svg class="i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><a href="https://github.com/WYJ0904/interactive-lab">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3><span data-en="After the Bell Engine">下课见 · 引擎</span> <small>v1.0.0</small></h3>
+    <p><span data-en="Story branches, undo and saves. Story and media excluded.">互动小说的分支、回退与存档模块，不含剧情和素材</span></p></div>
+    <div class="state"><span data-en="Engine only">引擎源码</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/after-the-bell-engine/releases/tag/v1.0.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/after-the-bell-engine">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li></ul>
+<ul data-group="2" aria-label="Minecraft" data-en-aria-label="Minecraft"><li style="--light:#36567e;--dark:#94bceb">
+    <div><h3>Littoral World V3.0</h3>
+    <p><span data-en="Physics, disasters, terrain, textures and shaders in one pack">原创五合一整合包：物理、灾害、地形、材质与光影</span></p></div>
+    <div class="state"><span data-en="Public beta">公开测试</span></div>
+    <div class="release-links"><button class="go" type="button" data-open="progress" aria-haspopup="dialog" aria-controls="progress"><span data-en="Download pack">下载整合包</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button><a href="https://github.com/WYJ0904/littoral-world">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li style="--light:#146a5b;--dark:#73c8b3">
+    <div><h3>Littoral 4.0</h3>
+    <p><span data-en="Minecraft shaders with first-person reflections">原创 Minecraft 光影包，带来第一人称镜面反射</span></p></div>
+    <div class="state"><span data-en="Released">已发布</span></div>
+    <div class="release-links"><button class="go" type="button" data-open="download" aria-haspopup="dialog" aria-controls="download"><span data-en="Get shaders">下载光影</span><svg class="i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button><a href="https://github.com/WYJ0904/littoral">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Aerolith <small>v1.0</small></h3>
+    <p><span data-en="Standalone shaders for Java Edition">独立的 Java 版光影包</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/aerolith/releases/tag/v1.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/aerolith">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Dynamics <small>v1.0.0</small></h3>
+    <p><span data-en="Structural collapse, shock waves and debris">结构坍塌、冲击波与碎块模拟</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/dynamics/releases/tag/v1.0.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/dynamics">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Tempest <small>v1.0.0</small></h3>
+    <p><span data-en="Local weather and storms in single-player worlds">单人世界中的局地天气与风暴</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/tempest/releases/tag/v1.0.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/tempest">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Terra <small>v1.0.0</small></h3>
+    <p><span data-en="Terrain and floating rocks generated with density functions">用密度函数生成地形与悬浮岩体</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/terra/releases/tag/v1.0.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/terra">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Surface <small>v1.0</small></h3>
+    <p><span data-en="Generate seamless textures and normal maps">生成可平铺的材质和法线贴图</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/surface/releases/tag/v1.0"><span data-en="Source release">源码版本</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/surface">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li></ul>
+<ul data-group="3" aria-label="工具与网站" data-en-aria-label="Tools &amp; web"><li >
+    <div><h3>Code Clock</h3>
+    <p><span data-en="A terminal clock with daily progress">在终端中显示时间、星期和当日进度</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/code-clock">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>Base64 Tools</h3>
+    <p><span data-en="Convert files to and from Base64 locally">在本地文件和 Base64 文本之间转换</span></p></div>
+    <div class="state"><span data-en="Source available">源码公开</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/base64-tools">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li>
+<li >
+    <div><h3>TheWYJ <small>v4.0</small></h3>
+    <p><span data-en="Portfolio, open source and software releases">作品集、开源项目与软件发行中心</span></p></div>
+    <div class="state"><span data-en="This site">本站</span></div>
+    <div class="release-links"><a href="https://github.com/WYJ0904/WYJ0904">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </li></ul>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 WYJ0904</span><button data-open="license" aria-haspopup="dialog">开源与许可</button><a href="https://github.com/WYJ0904">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer class="wrap"><span>© 2026 WYJ0904 · V4.0</span><button data-open="license" aria-haspopup="dialog"><span data-en="Source &amp; licenses">开源与许可</span></button><a href="https://github.com/WYJ0904">GitHub <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <dialog id="progress" aria-labelledby="progress-title">
-    <div class="dialog-head"><h2 id="progress-title">Littoral World V3.0</h2><button autofocus aria-label="关闭" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-    <p>V3.0 公开测试版，适用于 Minecraft Java 26.4.1 / Fabric，Windows x64 单人游戏。含完整源码与安装器；需已有匹配的正版游戏及依赖。物理和洪水仍采用有界模拟，部分结构可能不触发坍塌。永久灾害破坏默认关闭，建议新建世界体验。</p><img loading="lazy" src="assets/placeholder.svg?v=6ed07c830032" alt="V3.0 开发实测 · 爆炸冲击下的方块结构"><p>V3.0 开发实测 · 爆炸冲击下的方块结构</p><p>ZIP · 13.0 MiB</p><div id="progress-verification" data-config="/api/littoral-config" data-endpoint="/api/littoral-world-download" data-file="Littoral-World-3.0-Full.zip"></div>
-    <p id="progress-download-status" data-download-status role="status"></p><button id="progress-retry" data-retry hidden>重新验证</button>
-    <div id="progress-local" data-local hidden><p>本地预览请前往现有官网，选择下载并完成人机验证。</p><a href="https://www.thewyj.uk/#work-world">前往官网下载 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></dialog>
+    <div class="dialog-head"><h2 id="progress-title">Littoral World V3.0</h2><button autofocus aria-label="关闭" data-en-aria-label="Close" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p><span data-en="V3.0 public beta for Minecraft Java 26.4.1 with Fabric, Windows x64, single-player. Includes source and installer. Requires a licensed copy of the game and matching dependencies. Physics and floods have simulation limits. Some structures may remain standing. Permanent disaster damage is off by default. Start with a fresh world.">V3.0 公开测试版，适用于 Minecraft Java 26.4.1 / Fabric，Windows x64 单人游戏。含完整源码与安装器；需已有匹配的正版游戏及依赖。物理和洪水仍采用有界模拟，部分结构可能不触发坍塌。永久灾害破坏默认关闭，建议新建世界体验。</span></p><img loading="lazy" src="assets/placeholder.svg?v=6ed07c830032" alt="V3.0 开发实测 · 爆炸冲击下的方块结构" data-en-alt="V3.0 test · Blast effects on a block structure"><p><span data-en="V3.0 test · Blast effects on a block structure">V3.0 开发实测 · 爆炸冲击下的方块结构</span></p><p>ZIP · 13.0 MiB</p><div id="progress-verification" data-config="/api/littoral-config" data-endpoint="/api/littoral-world-download" data-file="Littoral-World-3.0-Full.zip"></div>
+    <p id="progress-download-status" data-download-status role="status"></p><button id="progress-retry" data-retry hidden><span data-en="Retry verification">重新验证</span></button>
+    <div id="progress-local" data-local hidden><p><span data-en="For downloads, visit the official site and complete verification.">本地预览请前往现有官网，选择下载并完成人机验证。</span></p><a href="https://www.thewyj.uk/#work-world"><span data-en="Go to the official site">前往官网下载</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></dialog>
 <dialog id="collection" aria-labelledby="collection-title">
-    <div class="dialog-head"><h2 id="collection-title">互动实验室</h2><button autofocus aria-label="关闭" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-    <p>11 款原创互动作品已全部开放试玩。</p>
-    <ul class="collection"><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>反应极限</strong><a href="https://www.thewyj.uk/lab/reaction/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>眼睛在骗你</strong><a href="https://www.thewyj.uk/lab/illusions/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>60 秒档案</strong><a href="https://www.thewyj.uk/lab/archives/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>物理实验室</strong><a href="https://www.thewyj.uk/lab/physics/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>数字生命</strong><a href="https://www.thewyj.uk/lab/evolab/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>分形宇宙</strong><a href="https://www.thewyj.uk/lab/fractal/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>AI 交通实验室</strong><a href="https://www.thewyj.uk/lab/traffic/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>无限连锁反应</strong><a href="https://www.thewyj.uk/lab/chain/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>时间控制</strong><a href="https://www.thewyj.uk/lab/timefall/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>蚂蚁文明</strong><a href="https://www.thewyj.uk/lab/ants/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong>宇宙边境</strong><a href="https://www.thewyj.uk/lab/cosmic/">试玩 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li></ul></dialog>
+    <div class="dialog-head"><h2 id="collection-title"><span data-en="Interactive Lab">互动实验室</span></h2><button autofocus aria-label="关闭" data-en-aria-label="Close" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p><span data-en="Play all 11 experiments in your browser.">11 款原创互动作品已全部开放试玩。</span></p>
+    <ul class="collection"><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Reaction Test">反应极限</span></strong><a href="https://www.thewyj.uk/lab/reaction/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Optical Illusions">眼睛在骗你</span></strong><a href="https://www.thewyj.uk/lab/illusions/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="60-Second Files">60 秒档案</span></strong><a href="https://www.thewyj.uk/lab/archives/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Physics Lab">物理实验室</span></strong><a href="https://www.thewyj.uk/lab/physics/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Digital Life">数字生命</span></strong><a href="https://www.thewyj.uk/lab/evolab/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Fractal Universe">分形宇宙</span></strong><a href="https://www.thewyj.uk/lab/fractal/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="AI Traffic Lab">AI 交通实验室</span></strong><a href="https://www.thewyj.uk/lab/traffic/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Chain Reaction">无限连锁反应</span></strong><a href="https://www.thewyj.uk/lab/chain/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Time Control">时间控制</span></strong><a href="https://www.thewyj.uk/lab/timefall/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Ant Colony">蚂蚁文明</span></strong><a href="https://www.thewyj.uk/lab/ants/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><img loading="lazy" width="450" height="800" src="assets/placeholder.svg?v=6ed07c830032" alt=""><strong><span data-en="Cosmic Frontier">宇宙边境</span></strong><a href="https://www.thewyj.uk/lab/cosmic/"><span data-en="Play">试玩</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li></ul></dialog>
 <dialog id="download" aria-labelledby="download-title">
-    <div class="dialog-head"><h2 id="download-title">Littoral 4.0</h2><button autofocus aria-label="关闭" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <div class="dialog-head"><h2 id="download-title">Littoral 4.0</h2><button autofocus aria-label="关闭" data-en-aria-label="Close" data-close><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
     <p>ZIP · 3.38 MB</p><div id="verification" data-config="/api/littoral-config" data-endpoint="/api/littoral-download" data-file="Littoral-4.0.zip"></div>
-    <p id="download-status" data-download-status role="status"></p><button id="retry" data-retry hidden>重新验证</button>
-    <div id="local" data-local hidden><p>本地预览请前往现有官网，选择下载并完成人机验证。</p><a href="https://www.thewyj.uk/#works">前往官网下载 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></dialog>
-<dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title">开源与许可</h2><button autofocus data-close aria-label="关闭"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-<div class="oss-list">
-<section><h3>应用</h3><a href="https://github.com/WYJ0904/thewyj.uk">Aeris ↗</a><a href="https://github.com/WYJ0904/DS">DS ↗</a><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">Aeris × DS ↗</a><a href="https://github.com/WYJ0904/steam-helper">Steam 选购助手 ↗</a></section>
-<section><h3>游戏与互动</h3><a href="https://github.com/WYJ0904/game1">裂痕档案 ↗</a><a href="https://github.com/WYJ0904/after-the-bell-engine">下课见 · 引擎 ↗</a><a href="https://github.com/WYJ0904/interactive-lab">互动实验室 ↗</a></section>
-<section><h3>Minecraft</h3><a href="https://github.com/WYJ0904/littoral">Littoral ↗</a><a href="https://github.com/WYJ0904/littoral-world">Littoral World ↗</a><a href="https://github.com/WYJ0904/aerolith">Aerolith ↗</a><a href="https://github.com/WYJ0904/dynamics">Dynamics ↗</a><a href="https://github.com/WYJ0904/tempest">Tempest ↗</a><a href="https://github.com/WYJ0904/terra">Terra ↗</a><a href="https://github.com/WYJ0904/surface">Surface ↗</a></section>
-<section><h3>工具与网站</h3><a href="https://github.com/WYJ0904/code-clock">Code Clock ↗</a><a href="https://github.com/WYJ0904/base64-tools">Base64 Tools ↗</a><a href="https://github.com/WYJ0904/WYJ0904">TheWYJ ↗</a></section>
-</div>
-<p>作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。</p>
-<p>Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。</p><a href="https://github.com/WYJ0904">在 GitHub 查看项目 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dialog>
+    <p id="download-status" data-download-status role="status"></p><button id="retry" data-retry hidden><span data-en="Retry verification">重新验证</span></button>
+    <div id="local" data-local hidden><p><span data-en="For downloads, visit the official site and complete verification.">本地预览请前往现有官网，选择下载并完成人机验证。</span></p><a href="https://www.thewyj.uk/#work-littoral"><span data-en="Go to the official site">前往官网下载</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></dialog>
+<dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title"><span data-en="Source &amp; licenses">开源与许可</span></h2><button autofocus data-close aria-label="关闭" data-en-aria-label="Close"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="oss-list"><section><h3><span data-en="Apps">应用</span></h3><a href="https://github.com/WYJ0904/thewyj.uk">Aeris <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/DS">DS <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">Aeris × DS <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/steam-helper"><span data-en="Steam Helper">Steam 选购助手</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section><section><h3><span data-en="Games">游戏与互动</span></h3><a href="https://github.com/WYJ0904/game1"><span data-en="Case Fracture">裂痕档案</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/interactive-lab"><span data-en="Interactive Lab">互动实验室</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/after-the-bell-engine"><span data-en="After the Bell Engine">下课见 · 引擎</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section><section><h3>Minecraft</h3><a href="https://github.com/WYJ0904/littoral-world">Littoral World V3.0 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/littoral">Littoral 4.0 <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/aerolith">Aerolith <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/dynamics">Dynamics <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/tempest">Tempest <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/terra">Terra <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/surface">Surface <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section><section><h3><span data-en="Tools &amp; web">工具与网站</span></h3><a href="https://github.com/WYJ0904/code-clock">Code Clock <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/base64-tools">Base64 Tools <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/WYJ0904/WYJ0904">TheWYJ <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section></div>
+<p><span data-en="Works and media belong to their rights holders. See each repository’s LICENSE for terms. Public display does not grant redistribution rights.">作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。</span></p>
+<p><span data-en="These are unofficial Minecraft projects, unaffiliated with and not endorsed by Mojang or Microsoft.">Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。</span></p><a href="https://github.com/WYJ0904"><span data-en="View projects on GitHub">在 GitHub 查看项目</span> <svg class="i-out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dialog>
 </body>
 </html>

@@ -14,10 +14,10 @@ const types = {
 };
 createServer((req, res) => {
   const path = req.url.split('?')[0];
-  const file = path === '/' ? '/index.html' : path;
+  const file = path.endsWith('/') ? path + 'index.html' : path;
   const mime = types[file.split('.').pop()];
   const info =
-    /^\/(assets\/)?[\w-]+\.\w+$/.test(file) && statSync('public' + file, { throwIfNoEntry: false });
+    /^\/(assets\/|lab\/[a-z0-9-]+\/)?[\w-]+\.\w+$/.test(file) && statSync('public' + file, { throwIfNoEntry: false });
   if (!info?.isFile() || !mime) return res.writeHead(404).end();
   const size = info.size;
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
