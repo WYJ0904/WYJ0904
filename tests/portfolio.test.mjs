@@ -21,7 +21,7 @@ test('The bilingual directory includes every project and its public source', () 
 });
 
 test('Preserve the eleven play routes and both protected downloads', () => {
-  const paths = projects.lab.items.map(item => new URL(item.url, 'https://www.thewyj.uk').pathname);
+  const paths = projects.lab.items.map(item => new URL(item.url, 'https://thewyj.uk').pathname);
   assert.deepEqual(paths, ['reaction','illusions','archives','physics','evolab','fractal','traffic','chain','timefall','ants','cosmic'].map(name => '/lab/' + name + '/'));
   for (const slug of ['littoral', 'littoral-world']) {
     assert.ok(html.includes(`data-endpoint="/api/${slug}-download"`));

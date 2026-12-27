@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {onRequest} from '../functions/api/littoral-download.js';
 import {onRequest as config} from '../functions/api/littoral-config.js';
-const origin='https://www.thewyj.uk';
+const origin='https://thewyj.uk';
 const filename='Littoral-4.0.zip';
 const bytes=Uint8Array.from([80,75,3,4,7,8,9]);
 function mockEnv({missingFile=false}={}){
@@ -29,13 +29,13 @@ test('API: direct GET, invalid source, JSON type, oversized token, missing confi
  assert.equal((await onRequest({request:req('token'),env:{}})).status,503);
 });
 test('API: rejects false success, wrong hostname, wrong action',async()=>{
- for(const verdict of [{success:false},{success:true,hostname:'bad.example',action:'littoral_download'},{success:true,hostname:'www.thewyj.uk',action:'other'}]){
+ for(const verdict of [{success:false},{success:true,hostname:'bad.example',action:'littoral_download'},{success:true,hostname:'thewyj.uk',action:'other'}]){
   const restore=mockVerification(verdict);
   try{assert.equal((await onRequest({request:req('valid'),env:mockEnv()})).status,403)}finally{restore();}
  }
 });
 test('API: success returns private ZIP and same token cannot be redeemed again',async()=>{
- const restore=mockVerification({success:true,hostname:'www.thewyj.uk',action:'littoral_download'});const env=mockEnv();
+ const restore=mockVerification({success:true,hostname:'thewyj.uk',action:'littoral_download'});const env=mockEnv();
  try{
   const out=await onRequest({request:req('valid-one'),env});
   assert.equal(out.status,200);assert.equal(out.headers.get('Content-Type'),'application/zip');assert.match(out.headers.get('Content-Disposition'),/Littoral-4.0.zip/);assert.match(out.headers.get('Cache-Control'),/no-store/);assert.deepEqual(new Uint8Array(await out.arrayBuffer()),bytes);
@@ -43,7 +43,7 @@ test('API: success returns private ZIP and same token cannot be redeemed again',
  }finally{restore();}
 });
 test('API: rate limit at 12 requests in same window and missing R2 object fails closed',async()=>{
- const restore=mockVerification({success:true,hostname:'www.thewyj.uk',action:'littoral_download'});const env=mockEnv({missingFile:true});
+ const restore=mockVerification({success:true,hostname:'thewyj.uk',action:'littoral_download'});const env=mockEnv({missingFile:true});
  try{
   for(let i=0;i<12;i++)assert.equal((await onRequest({request:req('token-'+i),env})).status,503);
   const res=await onRequest({request:req('overflow'),env});assert.equal(res.status,429);assert.ok(Number(res.headers.get('Retry-After'))>0);
@@ -54,7 +54,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 test('world release: verified, reconstructed ZIP, correct name, cross-release token reuse denied',async()=>{
  const archive=readFileSync(process.env.LW_RELEASE_ZIP);
- const restore=mockVerification({success:true,hostname:'www.thewyj.uk',action:'littoral_download'});
+ const restore=mockVerification({success:true,hostname:'thewyj.uk',action:'littoral_download'});
  const env=mockEnv();
  const oldGet=env.DOWNLOAD_BUCKET.get;
  env.DOWNLOAD_BUCKET.get=async key=>{

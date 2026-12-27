@@ -153,14 +153,14 @@ const html = `<!doctype html>
 <meta name="color-scheme" content="light dark">
 <title>${seo}</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="https://www.thewyj.uk/">
+<link rel="canonical" href="https://thewyj.uk/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="TheWYJ">
-<meta property="og:url" content="https://www.thewyj.uk/">
+<meta property="og:url" content="https://thewyj.uk/">
 <meta property="og:title" content="${seo}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="https://www.thewyj.uk/${asset('placeholder.svg')}">
+<meta property="og:image" content="https://thewyj.uk/${asset('placeholder.svg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WUHAN · 武汉三维 CG 宣传片">
