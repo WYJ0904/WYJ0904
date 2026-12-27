@@ -1,0 +1,31 @@
+# TheWYJ
+
+## 开源项目 · Open source
+
+**应用**　[Aeris](https://github.com/WYJ0904/thewyj.uk) · [DS](https://github.com/WYJ0904/DS) · [Aeris × DS](https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds) · [Steam 选购助手](https://github.com/WYJ0904/steam-helper)
+
+**游戏与互动**　[裂痕档案](https://github.com/WYJ0904/game1) · [下课见 · 引擎](https://github.com/WYJ0904/after-the-bell-engine) · [互动实验室](https://github.com/WYJ0904/interactive-lab)
+
+**Minecraft**　[Littoral](https://github.com/WYJ0904/littoral) · [Littoral World](https://github.com/WYJ0904/littoral-world) · [Aerolith](https://github.com/WYJ0904/aerolith) · [Dynamics](https://github.com/WYJ0904/dynamics) · [Tempest](https://github.com/WYJ0904/tempest) · [Terra](https://github.com/WYJ0904/terra) · [Surface](https://github.com/WYJ0904/surface)
+
+**工具与网站**　[Code Clock](https://github.com/WYJ0904/code-clock) · [Base64 Tools](https://github.com/WYJ0904/base64-tools) · [TheWYJ](https://github.com/WYJ0904/WYJ0904)
+
+## 导航站 · Portfolio V3.0
+
+TheWYJ 作品导航站与开源项目索引。
+
+Project directory and source for the TheWYJ portfolio.
+
+[官网](https://www.thewyj.uk/) · [GitHub](https://github.com/WYJ0904/WYJ0904) · [MIT](LICENSE) · [第三方致谢](THIRD_PARTY_NOTICES.md)
+
+## 使用与验证
+
+Node.js 22+，无需安装 npm 包。运行 `node preview.mjs`，打开 http://127.0.0.1:4321/ 。`node build.mjs` 根据 content.json 生成 public 页面。使用 `node --test tests/download.test.mjs` 在模拟绑定上测试下载流程。
+
+开源版基于 V3.0 首页，媒体采用占位图。更换 public/assets 下的素材并更新 content.json。WUHAN 视频和原始图像不随仓库分发。互动作品链接指向官网。现网后续新增的整合包接口不在此版本中。
+
+在独立 Pages 项目上部署时，从根目录运行 `wrangler pages deploy public --project-name YOUR_PROJECT`，保留同级 functions。自建下载服务需准备 DOWNLOAD_DB (D1，空库使用 migrations)、DOWNLOAD_BUCKET (R2，自备有权分发的文件)、Turnstile 和 .env.example 中的配置。用平台密钥管理功能提供私密值。不要用此快照覆盖现网。
+
+## 维护
+
+当前公开源码按需维护。请先阅读 [贡献说明](CONTRIBUTING.md)，安全问题请[私下报告](SECURITY.md)。

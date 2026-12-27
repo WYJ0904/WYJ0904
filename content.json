@@ -1,0 +1,211 @@
+{
+  "github": "https://github.com/WYJ0904",
+  "featured": [
+    "wuhan",
+    "world",
+    "lab",
+    "fracture",
+    "littoral"
+  ],
+  "updates": [
+    "wuhan",
+    "world",
+    "lab",
+    "littoral"
+  ],
+  "works": [
+    "aeris",
+    "ds",
+    "fracture",
+    "lab",
+    "littoral",
+    "world",
+    "wuhan"
+  ],
+  "projects": {
+    "wuhan": {
+      "name": "WUHAN",
+      "category": "数字影像",
+      "date": "2026-12-26",
+      "status": "已完成",
+      "description": "原创武汉三维 CG 宣传片",
+      "news": "武汉三维 CG 宣传片完成制作",
+      "colors": [
+        "#805525",
+        "#e8bb89"
+      ],
+      "image": "placeholder.svg",
+      "alt": "武汉长江大桥与龟山电视塔的江畔夜景",
+      "action": "前往官网",
+      "duration": "00:40",
+      "url": "https://www.thewyj.uk/"
+    },
+    "world": {
+      "name": "Littoral World",
+      "version": "V3.0",
+      "category": "Minecraft",
+      "date": "2026-12-26",
+      "status": "公开测试",
+      "description": "地形、物理、天气、材质与光影",
+      "news": "V3.0 公开测试",
+      "colors": [
+        "#36567e",
+        "#94bceb"
+      ],
+      "image": "placeholder.svg",
+      "alt": "潮钟港灯塔与海港建筑群",
+      "credit": "潮钟港 · 1.0 实机画面",
+      "action": "查看进展",
+      "dialog": "progress",
+      "detail": "V3.0 公开测试版，下载及使用限制见官网。",
+      "detailImage": "placeholder.svg",
+      "detailCaption": "V3.0 开发实测 · 爆炸冲击下的方块结构"
+    },
+    "lab": {
+      "name": "互动实验室",
+      "category": "互动体验",
+      "date": "2026-12-26",
+      "status": "已完成",
+      "description": "11 款原创互动作品已完成开发",
+      "news": "11 款作品可在官网试玩",
+      "colors": [
+        "#5d5d5d",
+        "#b9b9b9"
+      ],
+      "image": "placeholder.svg",
+      "alt": "互动实验室作品封面",
+      "action": "浏览作品",
+      "dialog": "collection",
+      "showcase": [
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "items": [
+        {
+          "name": "反应极限",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/reaction/"
+        },
+        {
+          "name": "眼睛在骗你",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/illusions/"
+        },
+        {
+          "name": "60 秒档案",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/archives/"
+        },
+        {
+          "name": "物理实验室",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/physics/"
+        },
+        {
+          "name": "数字生命",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/evolab/"
+        },
+        {
+          "name": "分形宇宙",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/fractal/"
+        },
+        {
+          "name": "AI 交通实验室",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/traffic/"
+        },
+        {
+          "name": "无限连锁反应",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/chain/"
+        },
+        {
+          "name": "时间控制",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/timefall/"
+        },
+        {
+          "name": "蚂蚁文明",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/ants/"
+        },
+        {
+          "name": "宇宙边境",
+          "image": "placeholder.svg",
+          "url": "https://www.thewyj.uk/lab/cosmic/"
+        }
+      ]
+    },
+    "fracture": {
+      "name": "裂痕档案",
+      "category": "独立游戏",
+      "date": "2026-12-26",
+      "status": "开发中",
+      "description": "原创刑侦游戏，从案卷与现场中还原真相",
+      "colors": [
+        "#9c302b",
+        "#e79690"
+      ],
+      "image": "placeholder.svg",
+      "alt": "裂痕档案开场的走廊与窗影",
+      "action": "查看官网",
+      "url": "https://game.thewyj.uk"
+    },
+    "littoral": {
+      "name": "Littoral 4.0",
+      "category": "Minecraft",
+      "date": "2026-12-25",
+      "status": "已发布",
+      "description": "原创 Minecraft 光影包，带来第一人称镜面反射",
+      "news": "新增第一人称镜面反射，光影包已开放下载",
+      "colors": [
+        "#146a5b",
+        "#73c8b3"
+      ],
+      "image": "placeholder.svg",
+      "alt": "Littoral 4.0 实机画面，夕阳映照海岸与水面",
+      "action": "下载光影",
+      "dialog": "download",
+      "download": {
+        "file": "Littoral-4.0.zip",
+        "size": "3.38 MB",
+        "config": "/api/littoral-config",
+        "endpoint": "/api/littoral-download",
+        "official": "https://www.thewyj.uk/#works"
+      }
+    },
+    "aeris": {
+      "name": "Aeris",
+      "category": "软件产品",
+      "status": "已发布",
+      "description": "个人数字工作空间",
+      "colors": [
+        "#2f6ea8",
+        "#8bb9f5"
+      ],
+      "image": "placeholder.svg",
+      "alt": "Aeris 首页，学习、工具与账本",
+      "action": "打开 Aeris",
+      "url": "https://thewyj.uk"
+    },
+    "ds": {
+      "name": "DS",
+      "category": "软件产品",
+      "status": "已发布",
+      "description": "AI 聊天与资料空间",
+      "colors": [
+        "#693c2c",
+        "#e4aa89"
+      ],
+      "image": "placeholder.svg",
+      "alt": "DS 新对话首页与消息输入区",
+      "action": "打开 DS",
+      "url": "https://ds.thewyj.uk"
+    }
+  }
+}
