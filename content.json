@@ -46,7 +46,7 @@
         "alt": "The Yangtze River Bridge and Guishan TV Tower at night",
         "action": "View on site"
       },
-      "url": "https://www.thewyj.uk/#work-wuhan"
+      "url": "https://thewyj.uk/#work-wuhan"
     },
     "world": {
       "name": "Littoral World",
@@ -73,7 +73,7 @@
         "size": "13.0 MiB",
         "config": "/api/littoral-config",
         "endpoint": "/api/littoral-world-download",
-        "official": "https://www.thewyj.uk/#work-world"
+        "official": "https://thewyj.uk/#work-world"
       },
       "en": {
         "status": "Public beta",
@@ -112,7 +112,7 @@
         {
           "name": "反应极限",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/reaction/",
+          "url": "https://lab.thewyj.uk/lab/reaction/",
           "en": {
             "name": "Reaction Test"
           }
@@ -120,7 +120,7 @@
         {
           "name": "眼睛在骗你",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/illusions/",
+          "url": "https://lab.thewyj.uk/lab/illusions/",
           "en": {
             "name": "Optical Illusions"
           }
@@ -128,7 +128,7 @@
         {
           "name": "60 秒档案",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/archives/",
+          "url": "https://lab.thewyj.uk/lab/archives/",
           "en": {
             "name": "60-Second Files"
           }
@@ -136,7 +136,7 @@
         {
           "name": "物理实验室",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/physics/",
+          "url": "https://lab.thewyj.uk/lab/physics/",
           "en": {
             "name": "Physics Lab"
           }
@@ -144,7 +144,7 @@
         {
           "name": "数字生命",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/evolab/",
+          "url": "https://lab.thewyj.uk/lab/evolab/",
           "en": {
             "name": "Digital Life"
           }
@@ -152,7 +152,7 @@
         {
           "name": "分形宇宙",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/fractal/",
+          "url": "https://lab.thewyj.uk/lab/fractal/",
           "en": {
             "name": "Fractal Universe"
           }
@@ -160,7 +160,7 @@
         {
           "name": "AI 交通实验室",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/traffic/",
+          "url": "https://lab.thewyj.uk/lab/traffic/",
           "en": {
             "name": "AI Traffic Lab"
           }
@@ -168,7 +168,7 @@
         {
           "name": "无限连锁反应",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/chain/",
+          "url": "https://lab.thewyj.uk/lab/chain/",
           "en": {
             "name": "Chain Reaction"
           }
@@ -176,7 +176,7 @@
         {
           "name": "时间控制",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/timefall/",
+          "url": "https://lab.thewyj.uk/lab/timefall/",
           "en": {
             "name": "Time Control"
           }
@@ -184,7 +184,7 @@
         {
           "name": "蚂蚁文明",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/ants/",
+          "url": "https://lab.thewyj.uk/lab/ants/",
           "en": {
             "name": "Ant Colony"
           }
@@ -192,7 +192,7 @@
         {
           "name": "宇宙边境",
           "image": "placeholder.svg",
-          "url": "https://www.thewyj.uk/lab/cosmic/",
+          "url": "https://lab.thewyj.uk/lab/cosmic/",
           "en": {
             "name": "Cosmic Frontier"
           }
@@ -251,7 +251,7 @@
         "size": "3.38 MB",
         "config": "/api/littoral-config",
         "endpoint": "/api/littoral-download",
-        "official": "https://www.thewyj.uk/#work-littoral"
+        "official": "https://thewyj.uk/#work-littoral"
       },
       "en": {
         "status": "Released",
@@ -273,7 +273,7 @@
       "image": "placeholder.svg",
       "alt": "Aeris 首页，学习、工具与账本",
       "action": "打开 Aeris",
-      "url": "https://thewyj.uk",
+      "url": "https://aeris.thewyj.uk",
       "en": {
         "category": "Software",
         "status": "Live",

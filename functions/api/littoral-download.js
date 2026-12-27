@@ -61,9 +61,10 @@ export async function onRequest(context){
  const {request,env}=context;
  if(request.method!=='POST') return json('仅允许验证后下载。',405,{Allow:'POST'});
  if(!env.SITE_ORIGIN || !env.TURNSTILE_SECRET_KEY || !env.IP_HASH_SECRET || !env.DOWNLOAD_DB || !env.DOWNLOAD_BUCKET) return json('下载服务暂未配置。',503);
- let allowed;try{allowed=new URL(env.SITE_ORIGIN);}catch{return json('下载服务暂未配置。',503);}
+ const allowed=new URL(request.url);
  const source = request.headers.get('origin');
- if(source!==allowed.origin || new URL(request.url).origin!==allowed.origin) return json('无效的请求来源。',403);
+ const hosts=env.SITE_ORIGIN==='https://www.thewyj.uk' ? ['https://www.thewyj.uk','https://download.thewyj.uk'] : [env.SITE_ORIGIN];
+ if(!hosts.includes(allowed.origin) || source!==allowed.origin) return json('无效的请求来源。',403);
  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||'')) return json('无效的请求格式。',415);
  let token;try{({token}=await limitedBody(request));}catch{return json('无效的验证令牌。',400);}
  if(typeof token!=='string'||token.length<1||token.length>2048) return json('无效的验证令牌。',400);
