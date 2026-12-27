@@ -1,4 +1,4 @@
-import { setupDownload } from './download.js';
+import { setupDownload } from './download.js?v=9178f1e575dd';
 
 const $ = (selector) => document.querySelector(selector);
 const root = document.documentElement;
@@ -157,7 +157,9 @@ new IntersectionObserver(([entry]) => {
 }).observe(hero);
 schedule();
 
-if ($('#download')) setupDownload($('#download'));
+for (const panel of document.querySelectorAll('dialog')) {
+  if (panel.querySelector('[data-config][data-endpoint]')) setupDownload(panel);
+}
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('[data-close]').onclick = () => dialog.close();
   dialog.addEventListener('click', (e) => {

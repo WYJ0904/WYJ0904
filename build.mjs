@@ -18,6 +18,7 @@ const srcset = (list) =>
     })
     .join(', ');
 const safeURL = (value) => {
+  if (/^\/lab\/[a-z0-9-]+\/$/.test(value)) return esc(value);
   if (new URL(value).protocol !== 'https:') throw Error('请检查外链 ' + value);
   return esc(value);
 };
@@ -98,13 +99,14 @@ function dialog(p) {
   if (p.detail)
     body = `<p>${esc(p.detail)}</p><img loading="lazy" src="${asset(p.detailImage)}" alt="${esc(p.detailCaption)}"><p>${esc(p.detailCaption)}</p>`;
   if (p.items)
-    body = `<p>${p.items.length} 款作品均已完成开发，未开放试玩的作品仅展示封面。</p>
+    body = `<p>${p.items.length} 款原创互动作品已全部开放试玩。</p>
     <ul class="collection">${p.items.map((item) => `<li><img loading="lazy" width="450" height="800" src="${asset(item.image)}" alt=""><strong>${esc(item.name)}</strong>${item.url ? link(item.url, '试玩') : '<span>已完成 · 暂未开放试玩</span>'}</li>`).join('')}</ul>`;
   if (p.download) {
     const d = p.download;
-    body = `<p>ZIP · ${esc(d.size)}</p><div id="verification" data-config="${esc(d.config)}" data-endpoint="${esc(d.endpoint)}" data-file="${esc(d.file)}"></div>
-    <p id="download-status" role="status"></p><button id="retry" hidden>重新验证</button>
-    <div id="local" hidden><p>本地预览请前往现有官网，选择「下载光影」并完成人机验证。</p>${link(d.official, '前往官网下载')}</div>`;
+    const prefix = p.dialog === 'download' ? '' : p.dialog + '-';
+    body = (body || '') + `<p>ZIP · ${esc(d.size)}</p><div id="${prefix}verification" data-config="${esc(d.config)}" data-endpoint="${esc(d.endpoint)}" data-file="${esc(d.file)}"></div>
+    <p id="${prefix}download-status" data-download-status role="status"></p><button id="${prefix}retry" data-retry hidden>重新验证</button>
+    <div id="${prefix}local" data-local hidden><p>本地预览请前往现有官网，选择下载并完成人机验证。</p>${link(d.official, '前往官网下载')}</div>`;
   }
   if (!body) throw Error('缺少详情 ' + p.name);
   return `<dialog id="${p.dialog}" aria-labelledby="${p.dialog}-title">
@@ -168,7 +170,12 @@ ${Object.values(projects)
   .map(dialog)
   .join('\n')}
 <dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title">开源与许可</h2><button autofocus data-close aria-label="关闭">${icon('close')}</button></div>
-<div class="oss-list"><a href="https://github.com/WYJ0904/thewyj.uk">Aeris ↗</a><a href="https://github.com/WYJ0904/DS">DS ↗</a><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">Aeris × DS ↗</a><a href="https://github.com/WYJ0904/steam-helper">Steam 选购助手 ↗</a><a href="https://github.com/WYJ0904/game1">裂痕档案 ↗</a><a href="https://github.com/WYJ0904/after-the-bell-engine">下课见 · 引擎 ↗</a><a href="https://github.com/WYJ0904/interactive-lab">互动实验室 ↗</a><a href="https://github.com/WYJ0904/littoral">Littoral ↗</a><a href="https://github.com/WYJ0904/littoral-world">Littoral World ↗</a><a href="https://github.com/WYJ0904/aerolith">Aerolith ↗</a><a href="https://github.com/WYJ0904/dynamics">Dynamics ↗</a><a href="https://github.com/WYJ0904/tempest">Tempest ↗</a><a href="https://github.com/WYJ0904/terra">Terra ↗</a><a href="https://github.com/WYJ0904/surface">Surface ↗</a><a href="https://github.com/WYJ0904/code-clock">Code Clock ↗</a><a href="https://github.com/WYJ0904/base64-tools">Base64 Tools ↗</a><a href="https://github.com/WYJ0904/WYJ0904">TheWYJ ↗</a></div>
+<div class="oss-list">
+<section><h3>应用</h3><a href="https://github.com/WYJ0904/thewyj.uk">Aeris ↗</a><a href="https://github.com/WYJ0904/DS">DS ↗</a><a href="https://github.com/WYJ0904/thewyj.uk/tree/main/extensions/aeris-ds">Aeris × DS ↗</a><a href="https://github.com/WYJ0904/steam-helper">Steam 选购助手 ↗</a></section>
+<section><h3>游戏与互动</h3><a href="https://github.com/WYJ0904/game1">裂痕档案 ↗</a><a href="https://github.com/WYJ0904/after-the-bell-engine">下课见 · 引擎 ↗</a><a href="https://github.com/WYJ0904/interactive-lab">互动实验室 ↗</a></section>
+<section><h3>Minecraft</h3><a href="https://github.com/WYJ0904/littoral">Littoral ↗</a><a href="https://github.com/WYJ0904/littoral-world">Littoral World ↗</a><a href="https://github.com/WYJ0904/aerolith">Aerolith ↗</a><a href="https://github.com/WYJ0904/dynamics">Dynamics ↗</a><a href="https://github.com/WYJ0904/tempest">Tempest ↗</a><a href="https://github.com/WYJ0904/terra">Terra ↗</a><a href="https://github.com/WYJ0904/surface">Surface ↗</a></section>
+<section><h3>工具与网站</h3><a href="https://github.com/WYJ0904/code-clock">Code Clock ↗</a><a href="https://github.com/WYJ0904/base64-tools">Base64 Tools ↗</a><a href="https://github.com/WYJ0904/WYJ0904">TheWYJ ↗</a></section>
+</div>
 <p>作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。</p>
 <p>Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。</p>${link(github, '在 GitHub 查看项目')}</dialog>
 </body>

@@ -1,9 +1,9 @@
 /* 延用 www 现有 Turnstile action、同源接口、响应类型检查与一次性下载流程。 */
 export function setupDownload(panel) {
   const root = document.documentElement;
-  const container = document.querySelector('#verification');
-  const status = document.querySelector('#download-status');
-  const retry = document.querySelector('#retry');
+  const container = panel.querySelector('[data-config][data-endpoint]');
+  const status = panel.querySelector('[data-download-status]');
+  const retry = panel.querySelector('[data-retry]');
   let widget,
     scriptPromise,
     requestInFlight = false,
@@ -106,7 +106,7 @@ export function setupDownload(panel) {
   }
   panel.addEventListener('opened', () => {
     if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
-      document.querySelector('#local').hidden = false;
+      panel.querySelector('[data-local]').hidden = false;
       return;
     }
     begin();

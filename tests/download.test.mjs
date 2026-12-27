@@ -50,3 +50,30 @@ test('API: rate limit at 12 requests in same window and missing R2 object fails 
  }finally{restore();}
 });
 test('config: exposes public sitekey only',async()=>{const res=config({request:new Request(origin+'/api/littoral-config'),env:mockEnv()});assert.deepEqual(await res.json(),{sitekey:'test-widget'});assert.equal(res.headers.get('Cache-Control'),'no-store');});
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+test('world release: verified, reconstructed ZIP, correct name, cross-release token reuse denied',async()=>{
+ const archive=readFileSync(process.env.LW_RELEASE_ZIP);
+ const restore=mockVerification({success:true,hostname:'www.thewyj.uk',action:'littoral_download'});
+ const env=mockEnv();
+ const oldGet=env.DOWNLOAD_BUCKET.get;
+ env.DOWNLOAD_BUCKET.get=async key=>{
+  if(key===filename)return oldGet(key);
+  const i=Number(key.split('chunk-')[1]);assert.equal(key,'releases/littoral-world/3.0/chunk-'+i);
+  const part=archive.subarray(i*2730000,(i+1)*2730000);
+  return {size:part.length,etag:createHash('md5').update(part).digest('hex'),body:new Response(part).body};
+ };
+ const worldReq=token=>new Request(origin+'/api/littoral-world-download',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.1'},body:JSON.stringify({token})});
+ try{
+  const out=await onRequest({request:worldReq('world-test'),env});
+  assert.equal(out.status,200);
+  assert.equal(out.headers.get('Content-Disposition'),'attachment; filename="Littoral-World-3.0-Full.zip"');
+  assert.equal(out.headers.get('Content-Length'),String(archive.length));
+  assert.match(out.headers.get('Cache-Control'),/no-store/);
+  assert.equal(createHash('sha256').update(Buffer.from(await out.arrayBuffer())).digest('hex'),createHash('sha256').update(archive).digest('hex'));
+  assert.equal((await onRequest({request:req('world-test'),env})).status,409);
+  const get=env.DOWNLOAD_BUCKET.get;
+  env.DOWNLOAD_BUCKET.get=key=>key.endsWith('chunk-3')?null:get(key);
+  assert.equal((await onRequest({request:worldReq('missing-world-chunk'),env})).status,503);
+ }finally{restore();}
+});

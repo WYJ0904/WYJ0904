@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": [
+    "/api/littoral-config",
+    "/api/littoral-config/",
+    "/api/littoral-download",
+    "/api/littoral-download/",
+    "/api/littoral-world-download",
+    "/api/littoral-world-download/"
+  ],
+  "exclude": []
+}

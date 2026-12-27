@@ -1,5 +1,43 @@
 const VERIFY_URL='https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const KEY='Littoral-4.0.zip';
+const WORLD_FILE='Littoral-World-3.0-Full.zip';
+const WORLD_PARTS=[
+ [2730000,'f23ade9fb747fcb1ce63acb6646d4894'],
+ [2730000,'d4ad9a92de0d9095264c58a6a433fec1'],
+ [2730000,'86a9a37f43840e2c07466229abadac3a'],
+ [2730000,'986c3985b2d4f74e72b43fced1ef9857'],
+ [2715083,'f45d82b49bca319846f911a5dbe72cb3']
+];
+async function worldArchive(bucket){
+ const objects=await Promise.all(WORLD_PARTS.map((_,i)=>bucket.get('releases/littoral-world/3.0/chunk-'+i)));
+ if(objects.some((o,i)=>!o||o.size!==WORLD_PARTS[i][0]||o.etag!==WORLD_PARTS[i][1]||!o.body)){
+  await Promise.allSettled(objects.map(o=>o?.body?.cancel()));
+  return null;
+ }
+ let index=0,reader;
+ const body=new ReadableStream({
+  async pull(controller){
+   try{
+    while(index<objects.length){
+     reader ||= objects[index].body.getReader();
+     const {value,done}=await reader.read();
+     if(!done){controller.enqueue(value);return;}
+     reader.releaseLock();reader=undefined;index++;
+    }
+    controller.close();
+   }catch(e){
+    if(reader) await reader.cancel(e).catch(()=>{});
+    await Promise.allSettled(objects.slice(index+1).map(o=>o.body.cancel(e)));
+    controller.error(e);
+   }
+  },
+  async cancel(reason){
+   if(reader)await reader.cancel(reason).catch(()=>{});
+   await Promise.allSettled(objects.slice(index+(reader?1:0)).map(o=>o.body.cancel(reason)));
+  }
+ });
+ return {body,size:WORLD_PARTS.reduce((n,[len])=>n+len,0)};
+}
 const ACTION='littoral_download';
 const LIMIT=12;
 const WINDOW_MS=10*60*1000;
@@ -45,14 +83,15 @@ export async function onRequest(context){
   const hash=await digest(token);
   const claim=await env.DOWNLOAD_DB.prepare('INSERT INTO redeemed_token (token_hash, expires_at) VALUES (?, ?) ON CONFLICT(token_hash) DO NOTHING RETURNING token_hash').bind(hash,now+10*60*1000).first();
   if(!claim) return json('该验证已使用，请重新验证。',409);
-  const object=await env.DOWNLOAD_BUCKET.get(KEY);
+  const world=new URL(request.url).pathname.replace(/\/$/,'')==='/api/littoral-world-download';
+  const object=world?await worldArchive(env.DOWNLOAD_BUCKET):await env.DOWNLOAD_BUCKET.get(KEY);
   if(!object) return json('下载文件暂未提供。',503);
   const cleanup=env.DOWNLOAD_DB.batch([
    env.DOWNLOAD_DB.prepare('DELETE FROM redeemed_token WHERE expires_at < ?').bind(now),
    env.DOWNLOAD_DB.prepare('DELETE FROM download_rate WHERE window_id < ?').bind(window-1)
   ]).catch(()=>{});
   if(typeof context.waitUntil==='function') context.waitUntil(cleanup); else void cleanup;
-  const headers=new Headers({...noStore,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="Littoral-4.0.zip"'});
+  const headers=new Headers({...noStore,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+(world?WORLD_FILE:KEY)+'"'});
   if(Number.isSafeInteger(object.size)) headers.set('Content-Length',String(object.size));
   return new Response(object.body,{status:200,headers});
  }catch{return json('下载服务繁忙，请稍后重试。',503);}

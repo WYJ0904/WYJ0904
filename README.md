@@ -22,9 +22,9 @@ Project directory and source for the TheWYJ portfolio.
 
 Node.js 22+，无需安装 npm 包。运行 `node preview.mjs`，打开 http://127.0.0.1:4321/ 。`node build.mjs` 根据 content.json 生成 public 页面。使用 `node --test tests/download.test.mjs` 在模拟绑定上测试下载流程。
 
-开源版基于 V3.0 首页，媒体采用占位图。更换 public/assets 下的素材并更新 content.json。WUHAN 视频和原始图像不随仓库分发。互动作品链接指向官网。现网后续新增的整合包接口不在此版本中。
+开源版基于 V3.0 首页，媒体采用占位图。更换 public/assets 下的素材并更新 content.json。WUHAN 视频和原始图像不随仓库分发。互动作品链接指向官网。两套下载接口在 functions/api 下。整合包的测试需先将 LW_RELEASE_ZIP 设为官网提供的原始 Littoral World 3.0 完整 ZIP 路径。自建时按有权分发的文件设置对象路径、分片长度与校验值。
 
-在独立 Pages 项目上部署时，从根目录运行 `wrangler pages deploy public --project-name YOUR_PROJECT`，保留同级 functions。自建下载服务需准备 DOWNLOAD_DB (D1，空库使用 migrations)、DOWNLOAD_BUCKET (R2，自备有权分发的文件)、Turnstile 和 .env.example 中的配置。用平台密钥管理功能提供私密值。不要用此快照覆盖现网。
+在独立 Pages 项目上部署时，从根目录运行 `wrangler pages deploy public --project-name YOUR_PROJECT`，保留同级 functions。自建下载服务需准备 DOWNLOAD_DB (D1，空库使用 migrations)、DOWNLOAD_BUCKET (R2，自备有权分发的文件)、Turnstile 和 .env.example 中的配置。用平台密钥管理功能提供私密值。direct-upload-worker.mjs 与 direct-upload-routes.json 是同一套接口的直接上传版本，改动接口时应同步维护。不要用此快照覆盖现网。
 
 ## 维护
 

@@ -46,8 +46,8 @@
       "category": "Minecraft",
       "date": "2026-12-26",
       "status": "公开测试",
-      "description": "地形、物理、天气、材质与光影",
-      "news": "V3.0 公开测试",
+      "description": "原创五合一整合包：物理、灾害、地形、材质与光影",
+      "news": "V3.0 已开放下载 · 真实物理与自然灾害联动",
       "colors": [
         "#36567e",
         "#94bceb"
@@ -55,19 +55,26 @@
       "image": "placeholder.svg",
       "alt": "潮钟港灯塔与海港建筑群",
       "credit": "潮钟港 · 1.0 实机画面",
-      "action": "查看进展",
+      "action": "下载整合包",
       "dialog": "progress",
-      "detail": "V3.0 公开测试版，下载及使用限制见官网。",
+      "detail": "V3.0 公开测试版，适用于 Minecraft Java 26.4.1 / Fabric，Windows x64 单人游戏。含完整源码与安装器；需已有匹配的正版游戏及依赖。物理和洪水仍采用有界模拟，部分结构可能不触发坍塌。永久灾害破坏默认关闭，建议新建世界体验。",
       "detailImage": "placeholder.svg",
-      "detailCaption": "V3.0 开发实测 · 爆炸冲击下的方块结构"
+      "detailCaption": "V3.0 开发实测 · 爆炸冲击下的方块结构",
+      "download": {
+        "file": "Littoral-World-3.0-Full.zip",
+        "size": "13.0 MiB",
+        "config": "/api/littoral-config",
+        "endpoint": "/api/littoral-world-download",
+        "official": "https://www.thewyj.uk/#work-world"
+      }
     },
     "lab": {
       "name": "互动实验室",
       "category": "互动体验",
       "date": "2026-12-26",
-      "status": "已完成",
-      "description": "11 款原创互动作品已完成开发",
-      "news": "11 款作品可在官网试玩",
+      "status": "已发布",
+      "description": "11 款原创互动作品，全部开放试玩",
+      "news": "两辑共 11 款原创互动作品正式开放试玩",
       "colors": [
         "#5d5d5d",
         "#b9b9b9"

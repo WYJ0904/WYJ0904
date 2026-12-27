@@ -949,5 +949,12 @@ dialog a,
   }
 }
 
-.oss-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); column-gap: 16px; }
-.oss-list a { max-width: 100%; font-size: 15px; }
+.oss-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 18px 32px;
+  margin: 16px 0 24px;
+}
+.oss-list section { margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.oss-list h3 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 14px 0 6px; }
+.oss-list a { max-width: 100%; font-size: 16px; }
