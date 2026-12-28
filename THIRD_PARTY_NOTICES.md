@@ -6,4 +6,9 @@
 
 [素材说明](ASSETS.md) · [作者署名](ATTRIBUTION.md)
 
-物理实验室与无限连锁反应内嵌 Planck.js 1.3.0，Copyright © 2024 Erin Catto, Ali Shakiba。脚本保留上游版权和 [MIT 许可全文](LICENSES/Planck-MIT.txt)。
+## Planck.js
+
+- [物理实验室](public/lab/physics/game-1.js) 内嵌 Planck.js 1.3.0，Copyright © 2024 Erin Catto, Ali Shakiba。
+- [无限连锁反应](public/lab/chain/game-1.js) 内嵌 Planck.js 1.4.2，Copyright © 2025 Erin Catto, Ali Shakiba。
+
+两份脚本均内嵌对应版本的 MIT 许可全文，并保留 Microsoft 辅助代码的原始声明。另见 [1.3.0 许可摘录](LICENSES/Planck-MIT.txt)。
