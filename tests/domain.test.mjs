@@ -10,7 +10,8 @@ test('The brand and Aeris point to distinct HTTPS origins', () => {
   assert.match(page, /rel="canonical" href="https:\/\/thewyj\.uk\/"/);
   assert.match(page, /property="og:url" content="https:\/\/thewyj\.uk\/"/);
   assert.ok(page.includes('href="https://aeris.thewyj.uk"'));
-  assert.ok(!page.includes('https://www.thewyj.uk'));
+  assert.equal(page.split('https://www.thewyj.uk').length - 1, 2);
+  assert.ok(page.includes('Original software by WYJ0904 — <a href="https://www.thewyj.uk">https://www.thewyj.uk</a>'));
   assert.equal(JSON.parse(read('content.json')).projects.aeris.url,'https://aeris.thewyj.uk');
   assert.ok(read('public/robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
   assert.ok(read('public/sitemap.xml').includes('<loc>'+origin+'/</loc>'));

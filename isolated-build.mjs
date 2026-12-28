@@ -29,7 +29,7 @@ const ui=controls.slice(controls.indexOf('const $ ='))
  .replace(/for \(const panel of document.querySelectorAll\('dialog'\)\) \{[^}]+\}/,'')
  .replace('dialog.showModal();', "for (const a of dialog.querySelectorAll('[data-delivery]')) { const url=new URL(a.href);url.searchParams.set('lang',root.lang);url.searchParams.set('theme',root.dataset.theme);a.href=url.href; }\n  dialog.showModal();");
 if(/localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker|setupDownload|fetch\(|XMLHttpRequest|postMessage|\bimport\b/.test(ui)) throw Error('Unexpected capability in the brand script');
-const isolated=html.replace('https://thewyj.uk/assets/','https://thewyj.uk/brand/assets/').replace('<script src="theme.js"></script>','')
+const isolated=html.replaceAll('href="/lab/','href="https://lab.thewyj.uk/lab/').replace('https://thewyj.uk/assets/','https://thewyj.uk/brand/assets/').replace('<script src="theme.js"></script>','')
  .replace('</head>', '<style>.installed-aeris{display:none}@media(display-mode:standalone){.installed-aeris{display:block;padding-block:16px;line-height:1.6}.installed-aeris a{text-decoration:underline}}</style></head>')
  .replace('<body id="top">','<body id="top"><aside class="wrap installed-aeris"><a href="https://aeris.thewyj.uk/login"><span data-en="Sign in to Aeris at its new address">前往 Aeris 新地址重新登录</span> ↗</a> <span data-en="Unsynced content stays on this device. Keep the old site data.">未同步内容仍在本机，请保留旧站数据。</span></aside>')
  .replace(/<script src="app\.js[^"]*" type="module"><\/script>/,'<script defer src="/brand/ui.js?v='+hash(ui)+'"></script>')

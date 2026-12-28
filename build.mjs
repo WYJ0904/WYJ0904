@@ -4,6 +4,15 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const { projects, featured, updates, works, github, catalog } = JSON.parse(readFileSync('content.json', 'utf8'));
+// Self-hosters can supply a licensed film without changing the player or its controls.
+if (projects.wuhan.video && !existsSync('public/assets/' + projects.wuhan.video)) {
+  const film = projects.wuhan;
+  delete film.video;
+  delete film.dialog;
+  film.url = 'https://thewyj.uk/#work-wuhan';
+  film.action = '前往官网观看';
+  film.en.action = 'Watch on site';
+}
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const asset = (file) => {
   if (!/^[\w.-]+$/.test(file) || !existsSync('public/assets/' + file)) throw Error('素材缺失 ' + file);
@@ -29,7 +38,7 @@ const field = (p, key) => text(p[key], p.en[key]);
 const name = (p, en = false) => [en ? p.en.name ?? p.name : p.name, p.version].filter(Boolean).join(' ');
 const title = (p) => text(name(p), name(p, true));
 const entries = catalog.flatMap(group => group.items);
-const source = item => `${github}/${item.repo}`;
+const source = item => github + '/' + item.repo + (item.repo === 'game1' ? '/tree/' + item.tag : '');
 const projectName = item => item.project ? title(projects[item.project]) : text(...item.name);
 const date = (p) => `<time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time>`;
 const paths = {
@@ -101,13 +110,13 @@ function work(id) {
 }
 function release(item) {
   const p = projects[item.project];
-  const version = item.release || item.version;
+  const version = item.version;
   const actions = [];
   if (p) actions.push(action(p, 'go', field(p, 'action') + arrow(p)));
-  if (item.url) actions.push(link(item.url, '打开官网', 'Website'));
-  if (item.release) {
-    const tag = `${source(item)}/releases/tag/v${item.release}`;
-    actions.push(item.android ? link(tag, 'Android APK') : link(tag, '源码版本', 'Source release'));
+  if (item.url) actions.push(link(item.url, item.urlLabel?.[0] ?? '打开官网', item.urlLabel?.[1] ?? 'Website'));
+  if (item.tag) {
+    const tag = `${github}/${item.repo.split('/')[0]}/releases/tag/${item.tag}`;
+    actions.push(item.android ? link(tag, 'Android APK') : link(tag, item.repo.includes('/tree/') ? '解压包' : '下载', item.repo.includes('/tree/') ? 'ZIP' : 'Download'));
   }
   actions.push(link(source(item), 'GitHub'));
   return `<li ${p ? colors(p) : ''}>
@@ -144,7 +153,7 @@ if (!featured.length || !featured.every((id) => projects[id]?.date && projects[i
 if (!updates.every((id) => projects[id]?.date && projects[id].news)) throw Error('请检查动态配置');
 const seo = 'TheWYJ · 作品集、开源项目与软件下载';
 const desc =
-  '浏览 TheWYJ 开源项目与软件发行版，下载 Aeris、Littoral 和 Littoral World，试玩裂痕档案和 11 款互动作品，观看 WUHAN。';
+  '浏览 TheWYJ 开源项目与软件发行版，下载 Aeris、Littoral 和 Littoral World，游玩下课见、裂痕档案和 11 款互动作品，观看 WUHAN。';
 const html = `<!doctype html>
 <html lang="zh-CN" data-theme="auto">
 <head>
@@ -163,9 +172,9 @@ const html = `<!doctype html>
 <meta property="og:image" content="https://thewyj.uk/${asset('placeholder.svg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="WUHAN · 武汉三维 CG 宣传片">
+<meta property="og:image:alt" content="TheWYJ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/placeholder.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" type="module"></script>
@@ -189,12 +198,12 @@ const html = `<!doctype html>
   <span class="sr" role="status" id="announcement"></span>
 </section>
 <section class="wrap" id="updates"><h2>${text('近期动态','Latest news')}</h2><ul>
-  <li><a class="update" href="#releases"><time datetime="2026-12-27">2026.12.27</time><strong>TheWYJ V4.0</strong><span class="news">${text('新增开源项目、软件下载与中英文切换','Browse source and downloads in English or Chinese')}</span><span class="status">${text('已发布','Released')}</span>${icon('arrow')}</a></li>
+  <li><a class="update" href="#releases"><time datetime="2026-12-29">2026.12.29</time><strong>TheWYJ V4.1</strong><span class="news">${text('新增游戏、模组与浏览器扩展下载','New games, mods and browser extension downloads')}</span><span class="status">${text('已发布','Released')}</span>${icon('arrow')}</a></li>
   ${updates.map(update).join('\n')}</ul></section>
 <section class="wrap" id="works"><h2>${text('成果展示','Selected work')}</h2><div class="projects">${works.map(work).join('\n')}</div></section>
 <section class="wrap" id="releases">
   <h2>${text('开源与下载','Open source & downloads')}</h2>
-  <p>${text('公开源码按需维护。源码版本需按仓库说明自行构建或运行。','Source is maintained as needed. See each repository for build and run instructions.')}</p>
+  <p>${text('公开源码按需维护。发行页提供下载、校验值和构建说明。','Source is maintained as needed. See each repository for build and run instructions.')}</p>
   <div class="filters" role="group" ${attr('aria-label','项目分类','Project categories')}>
     <button aria-pressed="true" data-filter="all">${text('全部','All')} <small>${entries.length}</small></button>
     ${catalog.map(({label, items}, i) => `<button aria-pressed="false" data-filter="${i}">${text(...label)} <small>${items.length}</small></button>`).join('\n')}
@@ -202,24 +211,27 @@ const html = `<!doctype html>
   ${catalog.map(({label, items}, i) => `<ul data-group="${i}" ${attr('aria-label', ...label)}>${items.map(release).join('\n')}</ul>`).join('\n')}
 </section>
 </main>
-<footer class="wrap"><span>© 2026 WYJ0904 · V4.0</span><button data-open="license" aria-haspopup="dialog">${text('开源与许可','Source & licenses')}</button>${link(github, 'GitHub')}</footer>
+<footer class="wrap"><span>© 2026 WYJ0904 · V4.1</span><button data-open="license" aria-haspopup="dialog">${text('开源与许可','Source & licenses')}</button>${link(github, 'GitHub')}</footer>
 ${Object.values(projects)
   .filter((p) => p.dialog)
   .map(dialog)
   .join('\n')}
 <dialog id="license" aria-labelledby="license-title"><div class="dialog-head"><h2 id="license-title">${text('开源与许可','Source & licenses')}</h2><button autofocus data-close ${attr('aria-label','关闭','Close')}>${icon('close')}</button></div>
 <div class="oss-list">${catalog.map(group => `<section><h3>${text(...group.label)}</h3>${group.items.map(item => `<a href="${safeURL(source(item))}">${projectName(item)} ${icon('out')}</a>`).join('')}</section>`).join('')}</div>
-<p>${text('作品与素材的版权归各自权利人所有。开源项目的使用条件以各仓库的 LICENSE 文件为准。公开展示不代表授权转载或分发。','Works and media belong to their rights holders. See each repository’s LICENSE for terms. Public display does not grant redistribution rights.')}</p>
+<p>Original software by WYJ0904 — <a href="https://www.thewyj.uk">https://www.thewyj.uk</a></p>
+<p>${text('原创软件采用 AGPL-3.0-only。允许商用、修改和分发，须保留署名及真实来源，并按协议提供对应源码。原有授权继续有效。','Original software is licensed under AGPL-3.0-only. Commercial use, changes and redistribution are permitted. Retain attribution, identify the source and provide corresponding source as required. Prior grants remain valid.')}</p>
+<p>${text('两款游戏中有权授权的原创内容采用 CC BY 4.0。感谢各项目的开源贡献者与素材作者。具体范围及第三方条款见各仓库。','Original game content is available under CC BY 4.0 where the author holds the rights. Thanks to the contributors and artists. See each repository for scope and third-party terms.')}</p>
+${link(github + '/WYJ0904/blob/main/ATTRIBUTION.md','署名与来源','Attribution')} ${link(github + '/WYJ0904/blob/main/THIRD_PARTY_NOTICES.md','第三方致谢','Third-party credits')}
 <p>${text('Littoral 系列是 Minecraft 非官方作品，与 Mojang 或 Microsoft 无关联，未经两者认可。','These are unofficial Minecraft projects, unaffiliated with and not endorsed by Mojang or Microsoft.')}</p>${link(github, '在 GitHub 查看项目', 'View projects on GitHub')}</dialog>
 </body>
 </html>\n`;
 // V2 已缓存同名入口文件。保留公开路径，同时让新版本请求新内容。
 function versionAssets(page) {
-  for (const file of ['app.js', 'styles.css', 'assets/placeholder.svg']) {
+  for (const file of ['app.js', 'styles.css', 'assets/favicon.svg']) {
     const version = createHash('sha256').update(readFileSync('public/' + file)).digest('hex').slice(0, 12);
     page = page.replaceAll(file + '"', file + '?v=' + version + '"');
   }
-  return page;
+  return page.replace(/^[ \t]+$/gm, '');
 }
 writeFileSync('public/index.html', versionAssets(html));
 writeFileSync('public/404.html', versionAssets(readFileSync('404.template.html', 'utf8')));

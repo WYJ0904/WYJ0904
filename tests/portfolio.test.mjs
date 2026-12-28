@@ -11,13 +11,23 @@ test('The bilingual directory includes every project and its public source', () 
   const items = catalog.flatMap(group => group.items);
   const repos = new Set(items.map(item => item.repo));
   assert.equal(repos.size, items.length);
-  assert.equal(repos.size, 17);
-  for (const repo of repos) assert.ok(html.includes(`href="${github}/${repo}"`));
+  assert.equal(repos.size, 20);
+  for (const item of items) {
+    const path = item.repo === 'game1' ? 'game1/tree/' + item.tag : item.repo;
+    assert.ok(html.includes('href="' + github + '/' + path + '"'));
+  }
   for (const p of Object.values(projects)) {
     for (const key of ['description', 'action', 'status']) assert.ok(p.en[key]);
   }
   assert.ok(html.includes('id="language"'));
-  assert.doesNotMatch(html, /chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com/);
+  assert.ok(html.includes('https://chromewebstore.google.com/detail/ljcnnhekgbiceoaakhfgiejnkcifjkfo'));
+  for (const item of items) {
+    const repository = item.repo.split('/')[0];
+    assert.ok(html.includes(github + '/' + repository + '/releases/tag/' + item.tag), item.repo);
+  }
+  assert.ok(html.includes('https://game.thewyj.uk/after-the-bell/'));
+  assert.ok(html.includes('https://game.thewyj.uk/fracture-files/'));
+  assert.ok(html.includes('AGPL-3.0-only'));
 });
 
 test('Preserve the eleven play routes and both protected downloads', () => {
